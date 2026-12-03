@@ -1,0 +1,10 @@
+{
+  "attempted": 64,
+  "valid_pvalues": 63,
+  "invalid_tests": 1,
+  "bootstrap_draws": 39,
+  "minimum_pvalue": 0.025,
+  "complete_case_roc_auc": 1.0,
+  "complete_case_average_precision": 1.0,
+  "interpretation": "Development only; failure exclusions affect ROC/PR; no FDR or superiority conclusion."
+}

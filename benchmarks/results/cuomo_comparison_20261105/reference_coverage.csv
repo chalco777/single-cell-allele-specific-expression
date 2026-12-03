@@ -1,0 +1,3 @@
+reference,raw_rows,tested_genes,positive_genes,matched_frozen_genes,common_valid_genes,common_positive_genes,aggregation,positive_definition
+supp8,3972,2881,641,958,931,269,any published positive SNP-gene pair; unlisted genes unknown,"qval < .10, factor pseudotime"
+supp3,4824,3240,576,961,934,253,any published positive SNP-gene pair; unlisted genes unknown,dynamic_qtl TRUE

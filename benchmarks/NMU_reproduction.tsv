@@ -1,0 +1,3 @@
+gene	method	beta	pvalue	note	null_note	cells	line_ids	qualitative_reproduction
+NMU	DAESC-BB	0.664256794972354	2.25286291216816e-22	Converged	Converged	9482	39	TRUE
+NMU	DAESC-Mix	1.02233718371739	3.73158464037418e-45	Converged	Converged	9482	39	TRUE

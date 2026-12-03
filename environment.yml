@@ -1,0 +1,27 @@
+name: ase-analysis
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - numpy
+  - scipy
+  - pandas
+  - pyarrow
+  - matplotlib
+  - seaborn
+  - statsmodels
+  - h5py
+  - scikit-learn
+  - anndata
+  - scanpy
+  - umap-learn
+  - pybigwig
+  - pillow
+  - reportlab
+  - markdown
+  - pymupdf
+  - pip:
+      - torch
+# Portable analysis environment. Historical exact versions are recorded separately.
+# Native scDALI and R baselines use separate environments; see docs/WORKFLOW.md.

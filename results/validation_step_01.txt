@@ -1,0 +1,6 @@
+Verified 95 human method/view sets; 2707 genes each; overlap, thinning, replication and simulation FDR summaries.
+          method    power      fdr
+               A 0.588194 0.037441
+               I 0.584410 0.040321
+               O 0.625625 0.041978
+daesc_mix_spline 0.613924 0.091482

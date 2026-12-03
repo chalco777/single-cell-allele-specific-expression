@@ -1,0 +1,17 @@
+{
+  "source_lines": 114,
+  "independent_donors": 104,
+  "cells": 30474,
+  "snps": 1431196,
+  "nonzero_cell_snp_pairs": 230050634,
+  "metadata_cells": 36044,
+  "excluded_no_metadata": 830,
+  "snps_strict_20donor_1000molecules": 7692,
+  "snps_20donor_100cells_1000molecules": 73031,
+  "train_donors": 72,
+  "heldout_donors": 32,
+  "seconds": 306.6526150410027,
+  "genotype_provenance": "Study-supplied heterozygous-SNP allele tables; original donor VCF not yet acquired; no regulatory phasing inferred",
+  "raw_archive_sha256": "91eea639799f79a64cff28ced0d109305c4690f843a3854693dcfd411fde1c22",
+  "allele_informative_read_snp_observations": 1259106606
+}

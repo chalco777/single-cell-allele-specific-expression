@@ -1,0 +1,1 @@
+{"checks_passed": 921, "candidate_range": [20, 447], "figures": 3, "standalone_panels": 6, "output": "/Users/adrianchalco/Documents/sc2_project/deliverables/github_public_20261203/repo/figures/cuomo_20261105"}

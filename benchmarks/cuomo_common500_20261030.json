@@ -1,0 +1,11 @@
+{
+  "seed": 20261031,
+  "genes": 500,
+  "universe": 2707,
+  "selection": "Uniform without replacement, sorted original indices; no pvalues, effects or completion status used",
+  "selection_sha256": "fe88b03de7c97fa07e7fce52a246a2314c71d192ff293d60a2b440882e46c419",
+  "scope": "Exploratory subset amendment after v2 coverage-3 calibration inspection; original all-gene outputs retained",
+  "mix_hours_at_75_genes_per_hour": 6.666666666666667,
+  "full_mix_hours_at_75_genes_per_hour": 36.093333333333334,
+  "r_seed_deviation": "20261030 + original one-based index; original in-memory runs lost"
+}

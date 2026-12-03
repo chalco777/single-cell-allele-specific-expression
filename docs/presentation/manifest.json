@@ -1,0 +1,18 @@
+{
+  "slides": 20,
+  "original_keynote_unchanged": true,
+  "files": {
+    "Final_presentation.key": {
+      "bytes": 4558339,
+      "sha256": "b19deea70d2d4c84527c88b1bb16650da538425a85befa133bff33732bfa909b"
+    },
+    "docs/presentation/Final_presentation.pdf": {
+      "bytes": 3176897,
+      "sha256": "93e09ce3761aba679fc0d5409905f763e9d90aa08502ed74048bad23121a2064"
+    },
+    "docs/presentation/Final_presentation.pptx": {
+      "bytes": 2698432,
+      "sha256": "9a6f17cf0b6245bc0faff7f44ff6849f3268402756720dbdbc48111b051555ca"
+    }
+  }
+}

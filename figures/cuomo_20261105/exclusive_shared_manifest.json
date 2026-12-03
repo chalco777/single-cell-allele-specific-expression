@@ -1,0 +1,23 @@
+{
+  "source": "/Users/adrianchalco/Documents/sc2_project/deliverables/github_public_20261203/repo/figures/cuomo_20261105/source_tables/pseudotime_full.parquet",
+  "source_sha256": "ea178747102b21df8e1f4ad74aa23470c50d7371fa035c2281d18dde8c49845b",
+  "BH_q": 0.05,
+  "frozen_gene_universe": 2707,
+  "methods_in_calculation": 19,
+  "methods_displayed": 17,
+  "hidden_methods": [
+    "H_score_v1",
+    "airpart_day"
+  ],
+  "hidden_methods_in_calculation": true,
+  "exclusivity": "Selected by this method and no other of the 18 methods, including hidden H and airpart.",
+  "shared": "Selected by this method and at least one other method, including hidden H and airpart.",
+  "denominator": "Candidate count of each method, not the 2707-gene universe.",
+  "hidden_bars_change_counts": false,
+  "order": "Shared percentage descending; original method order for exact ties.",
+  "red": "Exclusive, left",
+  "blue": "Shared, right",
+  "subtitle": false,
+  "footer": false,
+  "script_sha256": "f197156ccbdf880ba2789917b06f657bf254de8166846589220a3dd8eb4b5618"
+}

@@ -1,0 +1,19 @@
+           label  candidates  exclusive  shared  exclusive_percent  shared_percent
+               A         374          0     374           0.000000      100.000000
+               F         318          0     318           0.000000      100.000000
+               M         217          0     217           0.000000      100.000000
+               B         341          1     340           0.293255       99.706745
+ DAESC-BB linear         282          1     281           0.354610       99.645390
+ DAESC-BB spline         280          1     279           0.357143       99.642857
+               C         273          1     272           0.366300       99.633700
+      scDALI RBF         271          3     268           1.107011       98.892989
+   scDALI linear         265          3     262           1.132075       98.867925
+               O         402          5     397           1.243781       98.756219
+               I         325         12     313           3.692308       96.307692
+DAESC-Mix linear         387         18     369           4.651163       95.348837
+               J         287         20     267           6.968641       93.031359
+               D          83          8      75           9.638554       90.361446
+               N         195         20     175          10.256410       89.743590
+               E         447         61     386          13.646532       86.353468
+DAESC-Mix spline         445         70     375          15.730337       84.269663
+Saved /Users/adrianchalco/Documents/sc2_project/deliverables/github_public_20261203/repo/figures/cuomo_20261105/01C_exclusive_shared_candidates.png

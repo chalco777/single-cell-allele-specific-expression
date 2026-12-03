@@ -1,0 +1,4 @@
+namespace,subset,method,estimate,ci_low,ci_high,mc_se,independent_blocks,weighting
+H_fresh,basic,H_score_v1,0.04588461538461539,0.0443974358974359,0.04738461538461539,0.0007755181564327312,200,equal null mechanisms and coverage; repetitions within same law pooled
+H_fresh,stress,H_score_v1,0.04417711817168339,0.04161028776477146,0.04668490454292083,0.0012875894331241958,200,equal null mechanisms and coverage; repetitions within same law pooled
+H_fresh,balanced_all,H_score_v1,0.04451861761426979,0.04244669175027871,0.046535348383500555,0.0010491307726868274,200,equal null mechanisms and coverage; repetitions within same law pooled

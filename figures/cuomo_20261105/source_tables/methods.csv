@@ -1,0 +1,421 @@
+method,definition,hypothesis,variant,own_generator,effect_warning,gate_status,interpretation,method_class,method_family,method_active,method_version,analysis_label
+A,"# A: Synergy core
+
+Read ../COMMON.md as a normative part of this complete standalone model.
+
+## Generative model and likelihood
+
+eta=alpha+b_i+S_i*(B(t)' beta+c_i*t); c_i~N(0,tau^2).
+
+All cell likelihoods multiply within each donor before integrating the shared Gaussian intercept, random response and donor orientation. Donor marginal likelihoods multiply across independent donors. This model is fitted on its own; no p-value from another new model is substituted, except the four prespecified internal score components in O.
+
+## Parameters, biology and priors
+
+beta: shared trajectory; tau: donor response heterogeneity.
+Spline trajectory plus donor-specific response. Shared coverage-EB priors, orientation identifiability and proper secondary priors are specified in COMMON.md.
+
+## Inference and test
+
+joint fixed-trajectory and donor-slope score. H0 removes every biological state-mean component, retaining technical and variance nuisance terms. Fit under H0 only for the primary test. Selection/tuning/combination is part of each resampled statistic. Secondary parameter estimates are labeled separately and are unavailable if not identified or implemented. Return gene_id, pvalue, effect, diagnostics including null fit, integration, artifact provenance, resample failures and p-value floor.
+
+## Assumptions, identifiability and limitations
+
+Mixture boundary; a population mean may cancel across orientations. Broad and donor-variable mean responses is a prospective advantage, not a measured result. Do not interpret state association as causal regulation. Random effects do not correct complete donor-state confounding. All COMMON.md restrictions apply.
+
+## Difference from each baseline
+
+scDALI: explicit donor marginal integration, EB and regulatory orientation together with the added mechanism above; continuous states and kernel testing alone are not new.
+airpart: explicit donor hierarchy/orientation and the added mechanism; cross-gene sharing, partitions and shrinkage alone are not new.
+DAESC: added mechanism above and cross-gene null-score framework; donor random effects, implicit regulatory phase and continuous covariates are established prior art.
+Closest comparator: all three. Required mechanism ablation is this model versus A on identical observations and Monte Carlo budget.
+",context-dependent allelic mean or heterogeneity; see specification,standalone,A,new scalar score projections are not alternative-fit slopes; native Mix orientation can flip sign,untested_or_failed,post-hoc candidates/performance; collection independent of gate,new,new,True,v3_or_native,post-hoc descriptive analysis; the registered gate stands
+B,"# B: Penetrance
+
+Read ../COMMON.md as a normative part of this complete standalone model.
+
+## Generative model and likelihood
+
+eta=alpha+b_i+S_i*(B(t)' beta+c_i*t); c_i~(1-pi)*delta_0+pi*N(0,tau^2).
+
+All cell likelihoods multiply within each donor before integrating the shared Gaussian intercept, random response and donor orientation. Donor marginal likelihoods multiply across independent donors. This model is fitted on its own; no p-value from another new model is substituted, except the four prespecified internal score components in O.
+
+## Parameters, biology and priors
+
+pi: responding fraction; tau: responder spread.
+A subset of donors responds. Shared coverage-EB priors, orientation identifiability and proper secondary priors are specified in COMMON.md.
+
+## Inference and test
+
+fixed-state score plus sparse-mixture score over a frozen variance grid. H0 removes every biological state-mean component, retaining technical and variance nuisance terms. Fit under H0 only for the primary test. Selection/tuning/combination is part of each resampled statistic. Secondary parameter estimates are labeled separately and are unavailable if not identified or implemented. Return gene_id, pvalue, effect, diagnostics including null fit, integration, artifact provenance, resample failures and p-value floor.
+
+## Assumptions, identifiability and limitations
+
+pi and tau unidentifiable under H0; posterior penetrance requires secondary alternative fit. Sparse donor responses is a prospective advantage, not a measured result. Do not interpret state association as causal regulation. Random effects do not correct complete donor-state confounding. All COMMON.md restrictions apply.
+
+## Difference from each baseline
+
+scDALI: explicit donor marginal integration, EB and regulatory orientation together with the added mechanism above; continuous states and kernel testing alone are not new.
+airpart: explicit donor hierarchy/orientation and the added mechanism; cross-gene sharing, partitions and shrinkage alone are not new.
+DAESC: added mechanism above and cross-gene null-score framework; donor random effects, implicit regulatory phase and continuous covariates are established prior art.
+Closest comparator: DAESC. Required mechanism ablation is this model versus A on identical observations and Monte Carlo budget.
+",context-dependent allelic mean or heterogeneity; see specification,standalone,B,new scalar score projections are not alternative-fit slopes; native Mix orientation can flip sign,untested_or_failed,post-hoc candidates/performance; collection independent of gate,new,new,True,v3_or_native,post-hoc descriptive analysis; the registered gate stands
+C,"# C: Donor clock
+
+Read ../COMMON.md as a normative part of this complete standalone model.
+
+## Generative model and likelihood
+
+tstar=a_i+exp(s_i)*t; eta=alpha+b_i+S_i*(B(tstar)' beta+c_i*tstar).
+
+All cell likelihoods multiply within each donor before integrating the shared Gaussian intercept, random response and donor orientation. Donor marginal likelihoods multiply across independent donors. This model is fitted on its own; no p-value from another new model is substituted, except the four prespecified internal score components in O.
+
+## Parameters, biology and priors
+
+a_i,s_i: biological timing shift and speed, learned from total expression only.
+Lines differentiate at different speeds. Shared coverage-EB priors, orientation identifiability and proper secondary priors are specified in COMMON.md.
+
+## Inference and test
+
+A score on independently estimated clock. H0 removes every biological state-mean component, retaining technical and variance nuisance terms. Fit under H0 only for the primary test. Selection/tuning/combination is part of each resampled statistic. Secondary parameter estimates are labeled separately and are unavailable if not identified or implemented. Return gene_id, pvalue, effect, diagnostics including null fit, integration, artifact provenance, resample failures and p-value floor.
+
+## Assumptions, identifiability and limitations
+
+Clock error and affine extrapolation; no outcome-driven clock learning. Misaligned differentiation trajectories is a prospective advantage, not a measured result. Do not interpret state association as causal regulation. Random effects do not correct complete donor-state confounding. All COMMON.md restrictions apply.
+
+## Difference from each baseline
+
+scDALI: explicit donor marginal integration, EB and regulatory orientation together with the added mechanism above; continuous states and kernel testing alone are not new.
+airpart: explicit donor hierarchy/orientation and the added mechanism; cross-gene sharing, partitions and shrinkage alone are not new.
+DAESC: added mechanism above and cross-gene null-score framework; donor random effects, implicit regulatory phase and continuous covariates are established prior art.
+Closest comparator: DAESC. Required mechanism ablation is this model versus A on identical observations and Monte Carlo budget.
+",context-dependent allelic mean or heterogeneity; see specification,standalone,C,new scalar score projections are not alternative-fit slopes; native Mix orientation can flip sign,untested_or_failed,post-hoc candidates/performance; collection independent of gate,new,new,True,v3_or_native,post-hoc descriptive analysis; the registered gate stands
+D,"# D: Trajectory modules
+
+Read ../COMMON.md as a normative part of this complete standalone model.
+
+## Generative model and likelihood
+
+z_g~Categorical(w_0,...,w_K); phi_0=0; eta=alpha+b_i+S_i*A_g*phi_z(t).
+
+All cell likelihoods multiply within each donor before integrating the shared Gaussian intercept, random response and donor orientation. Donor marginal likelihoods multiply across independent donors. This model is fitted on its own; no p-value from another new model is substituted, except the four prespecified internal score components in O.
+
+## Parameters, biology and priors
+
+z_g: trajectory module; A_g: response amplitude; w_0: null proportion.
+Co-regulated genes share response shape. Shared coverage-EB priors, orientation identifiability and proper secondary priors are specified in COMMON.md.
+
+## Inference and test
+
+maximum module score; permutation p primary, lfdr secondary. H0 removes every biological state-mean component, retaining technical and variance nuisance terms. Fit under H0 only for the primary test. Selection/tuning/combination is part of each resampled statistic. Secondary parameter estimates are labeled separately and are unavailable if not identified or implemented. Return gene_id, pvalue, effect, diagnostics including null fit, integration, artifact provenance, resample failures and p-value floor.
+
+## Assumptions, identifiability and limitations
+
+Cross-gene selection leakage; lfdr needs separately validated two-groups estimation. Repeated nonlinear patterns shared by genes is a prospective advantage, not a measured result. Do not interpret state association as causal regulation. Random effects do not correct complete donor-state confounding. All COMMON.md restrictions apply.
+
+## Difference from each baseline
+
+scDALI: explicit donor marginal integration, EB and regulatory orientation together with the added mechanism above; continuous states and kernel testing alone are not new.
+airpart: explicit donor hierarchy/orientation and the added mechanism; cross-gene sharing, partitions and shrinkage alone are not new.
+DAESC: added mechanism above and cross-gene null-score framework; donor random effects, implicit regulatory phase and continuous covariates are established prior art.
+Closest comparator: airpart. Required mechanism ablation is this model versus A on identical observations and Monte Carlo budget.
+",context-dependent allelic mean or heterogeneity; see specification,standalone,D,new scalar score projections are not alternative-fit slopes; native Mix orientation can flip sign,untested_or_failed,post-hoc candidates/performance; collection independent of gate,new,new,True,v3_or_native,post-hoc descriptive analysis; the registered gate stands
+E,"# E: Trans x cis factors
+
+Read ../COMMON.md as a normative part of this complete standalone model.
+
+## Generative model and likelihood
+
+eta=alpha+b_i+S_i*(B(t)' beta+c_i*t); c_i=L_g'F_i+e_i; e_i~N(0,tau^2).
+
+All cell likelihoods multiply within each donor before integrating the shared Gaussian intercept, random response and donor orientation. Donor marginal likelihoods multiply across independent donors. This model is fitted on its own; no p-value from another new model is substituted, except the four prespecified internal score components in O.
+
+## Parameters, biology and priors
+
+F_i: donor trans axes; L_g: cis modulation loadings.
+Donor trans environment modulates cis response. Shared coverage-EB priors, orientation identifiability and proper secondary priors are specified in COMMON.md.
+
+## Inference and test
+
+fixed-state and donor-factor interaction scores. H0 removes every biological state-mean component, retaining technical and variance nuisance terms. Fit under H0 only for the primary test. Selection/tuning/combination is part of each resampled statistic. Secondary parameter estimates are labeled separately and are unavailable if not identified or implemented. Return gene_id, pvalue, effect, diagnostics including null fit, integration, artifact provenance, resample failures and p-value floor.
+
+## Assumptions, identifiability and limitations
+
+Factor rotations and causal interpretation; target chromosome excluded. Structured donor response variation is a prospective advantage, not a measured result. Do not interpret state association as causal regulation. Random effects do not correct complete donor-state confounding. All COMMON.md restrictions apply.
+
+## Difference from each baseline
+
+scDALI: explicit donor marginal integration, EB and regulatory orientation together with the added mechanism above; continuous states and kernel testing alone are not new.
+airpart: explicit donor hierarchy/orientation and the added mechanism; cross-gene sharing, partitions and shrinkage alone are not new.
+DAESC: added mechanism above and cross-gene null-score framework; donor random effects, implicit regulatory phase and continuous covariates are established prior art.
+Closest comparator: DAESC. Required mechanism ablation is this model versus A on identical observations and Monte Carlo budget.
+",context-dependent allelic mean or heterogeneity; see specification,standalone,E,new scalar score projections are not alternative-fit slopes; native Mix orientation can flip sign,untested_or_failed,post-hoc candidates/performance; collection independent of gate,new,new,True,v3_or_native,post-hoc descriptive analysis; the registered gate stands
+F,"# F: iPSC aberration-aware
+
+Read ../COMMON.md as a normative part of this complete standalone model.
+
+## Generative model and likelihood
+
+Z_ir~two-state Markov chain; magnitude emission from donor-segment pooled ASE; rho_ir=P(Z_ir=aberrant); L_g=product_i L_gi^(1-rho_ir).
+
+All cell likelihoods multiply within each donor before integrating the shared Gaussian intercept, random response and donor orientation. Donor marginal likelihoods multiply across independent donors. This model is fitted on its own; no p-value from another new model is substituted, except the four prespecified internal score components in O.
+
+## Parameters, biology and priors
+
+rho_ir: aberration probability, not a DNA-confirmed CNV; transition persistence.
+Broad line-segment abnormalities confound regulation. Shared coverage-EB priors, orientation identifiability and proper secondary priors are specified in COMMON.md.
+
+## Inference and test
+
+A weighted score, donor-line weights fixed externally to target block. H0 removes every biological state-mean component, retaining technical and variance nuisance terms. Fit under H0 only for the primary test. Selection/tuning/combination is part of each resampled statistic. Secondary parameter estimates are labeled separately and are unavailable if not identified or implemented. Return gene_id, pvalue, effect, diagnostics including null fit, integration, artifact provenance, resample failures and p-value floor.
+
+## Assumptions, identifiability and limitations
+
+RNA cannot confirm LOH/CNV; biased downweighting can remove genuine biology. Robustness to segment-wide culture artifacts is a prospective advantage, not a measured result. Do not interpret state association as causal regulation. Random effects do not correct complete donor-state confounding. All COMMON.md restrictions apply.
+
+## Difference from each baseline
+
+scDALI: explicit donor marginal integration, EB and regulatory orientation together with the added mechanism above; continuous states and kernel testing alone are not new.
+airpart: explicit donor hierarchy/orientation and the added mechanism; cross-gene sharing, partitions and shrinkage alone are not new.
+DAESC: added mechanism above and cross-gene null-score framework; donor random effects, implicit regulatory phase and continuous covariates are established prior art.
+Closest comparator: DAESC. Required mechanism ablation is this model versus A on identical observations and Monte Carlo budget.
+",context-dependent allelic mean or heterogeneity; see specification,standalone,F,new scalar score projections are not alternative-fit slopes; native Mix orientation can flip sign,untested_or_failed,post-hoc candidates/performance; collection independent of gate,new,new,True,v3_or_native,post-hoc descriptive analysis; the registered gate stands
+H_score_v1,"# H dynamic-dispersion score-bootstrap revision, 2026-11-04
+
+User-directed retirement of every gene-level parametric bootstrap with repeated null refits.
+This amendment supersedes the H refit-fallback requirement for this separately identified revision.
+The frozen original method files, protocol and all prior outcomes remain unchanged.
+
+## Scientific target and preserved differentiation
+
+H0: allelic mean has no within-donor state effect. State-dependent beta-binomial precision remains
+log(kappa_gj)=k_g+lambda_g*d(t_j), with d learned from other chromosomes and lambda fitted
+under the observed-data null. Random donor intercepts, chromosome-excluded EB priors and
+the fixed gene universe remain. The alternatives include a common identifiable cubic state basis
+and a heterogeneous donor linear slope. A state-varying dispersion alone is NOT a discovery.
+This retains H's differentiating mechanism relative to the other implemented competitors;
+the score-bootstrap technique itself is established, not claimed as a new statistical invention.
+
+## Replacement inference, frozen before fresh confirmation
+
+Fit the observed H null once. Existing converged observed-data null fits may be reused ONLY with
+matching input, artifact and frozen source provenance; no simulated-data nuisance fit is reused.
+Derive donor contributions to the common mean score and to the random-slope variance score:
+U_i=E[z_i' s_i | y_i], V_i=0.5 E[(z_linear,i' s_i)^2+sum(z_linear,ij^2*h_ij)|y_i].
+Retain identifiable mean directions by SVD. Freeze the observed state basis during differentiation.
+Compute target/nuisance sensitivities by centered finite differences (relative step 1e-4).
+Project target donor scores by the nuisance sensitivity, retaining EB penalty curvature.
+Coordinates on active nuisance box faces are held at that face in this local approximation;
+this boundary treatment is explicitly approximate and must pass the same calibration.
+
+Use max absolute studentized common-mean component and positive studentized variance component
+as one omnibus statistic. For each bootstrap draw use one Mammen multiplier per biological donor,
+shared across every component. Perturb raw restricted-null efficient scores; center covariances
+AFTER perturbation. Do not center the restricted scores before perturbation. Bootstrap nuisance
+parameters by this score linearization, never by simulating counts and reoptimizing.
+The multiplier reference is asymptotic in independent donors, not an exact count-randomization test.
+Do not silently replace it by the failed analytic reference or add a full-refit fallback.
+
+Fixed B=99999 for all real genes, B=9999 for confirmation. Return (1+exceedances)/(B+1), conservative
+ties, Monte Carlo intervals and floor. No data-dependent truncation or reduction of B.
+180-second wall budget per observed-gene computation. Numerical failure, unidentified score,
+or timeout yields an explicitly unavailable p-value (p=1 in the full-universe BH denominator);
+never restart until favorable and never label an unavailable gene as non-significant evidence.
+The method returns terminal values only; a timeout does not return a partial Monte Carlo estimate.
+
+## Validation
+
+Development uses independent 20261103 namespaces and targets the previously stalled real gene.
+Fresh confirmation test counts use seed20261104 and a namespace separate from all legacy tests.
+Chromosome-excluded synthetic training artifacts from seed20261102 are frozen and independent
+of these fresh test outcomes; only this independent training is reused, never legacy calibration
+test counts or their null fits. Shared metadata remain conditioned on the frozen design.
+
+Main design: all18 registered generators, coverage3/10/30, continuous and binary0/1 states,
+20donors x25cells. Additional stresses: donors10/50, coverage3/30, both state designs, generators
+H, variance_only and capture_confounded. Total132 fixed strata. Each uses200 independent13-gene
+families (10null+3alternatives; allnull for variance_only/capture_confounded), minimum2000nulls.
+Use exactly the same method and numerical routing as real data, without full-refit draws.
+
+Unchanged hard thresholds in EVERY stratum:
+- Wilson95% upper for type-I at nominal.05 <=.065, including invalid nulls as rejections.
+- Family-FDR bootstrap95% upper <=.065;2000 family draws and upper.975 quantile.
+- Invalid nulls also treated as rejections in the worst-case family-FDR sensitivity.
+All132 strata must be complete and pass before interpretation. A failed/incomplete revision remains
+unvalidated; thresholds are never relaxed. Fresh confirmation is not reused for further tuning.
+
+BHq=.05 and BY sensitivity retain2707 genes per real case. New real output uses models/H_score_v1;
+legacy H is preserved separately and superseded in the active summary. Apply one coherent H
+revision across both full benchmarks and all8 sensitivity views, so its gate never validates a
+data-dependent mixture with the old failed analytic route.
+No superiority claim: native baselines have not been refitted on these fresh confirmation counts.
+Published methodology and this project's empirical validation are separate forms of evidence.
+
+## Sources
+
+- Kline & Santos (2012), A Score Based Approach to Wild Bootstrap Inference.
+  Author manuscript: https://eml.berkeley.edu/~pkline/papers/ScoreFinal_web.pdf
+  Sections4 and7: score perturbations, cluster LM tests, nuisance adjustment; no bootstrap refits.
+- Zhu & Zhang (2006), Generalized score test of homogeneity for mixed effects models.
+  https://arxiv.org/pdf/math/0608028 ; DOI10.1214/009053606000000380.
+  Variance-component score construction and resampling, including nuisance overdispersion limits.
+- scDALI original paper: https://doi.org/10.1186/s13059-021-02593-8 .
+  Score inference is established; H's contribution here is explicit state-dependent dispersion,
+  independent learned dispersion profiles and donor hierarchy, not score testing itself.
+",context-dependent allelic mean or heterogeneity; see specification,standalone,H,new scalar score projections are not alternative-fit slopes; native Mix orientation can flip sign,incomplete,post-hoc candidates/performance; collection independent of gate,new,new,True,H-dynamic-dispersion-cluster-score-v1,post-hoc descriptive analysis; the registered gate stands
+I,"# I: Capture-linked dropout
+
+Read ../COMMON.md as a normative part of this complete standalone model.
+
+## Generative model and likelihood
+
+f(y)=(1-delta)*BB(y;n,mu,kappa)+delta*((1-mu)*1[y=0]+mu*1[y=n]); logit delta=d0+d1*capture; eta as A.
+
+All cell likelihoods multiply within each donor before integrating the shared Gaussian intercept, random response and donor orientation. Donor marginal likelihoods multiply across independent donors. This model is fitted on its own; no p-value from another new model is substituted, except the four prespecified internal score components in O.
+
+## Parameters, biology and priors
+
+d0,d1: excess endpoint level and capture dependence, not proven technical dropout.
+Technical capture creates excess monoallelic observations. Shared coverage-EB priors, orientation identifiability and proper secondary priors are specified in COMMON.md.
+
+## Inference and test
+
+null-only endpoint-mixture score. H0 removes every biological state-mean component, retaining technical and variance nuisance terms. Fit under H0 only for the primary test. Selection/tuning/combination is part of each resampled statistic. Secondary parameter estimates are labeled separately and are unavailable if not identified or implemented. Return gene_id, pvalue, effect, diagnostics including null fit, integration, artifact provenance, resample failures and p-value floor.
+
+## Assumptions, identifiability and limitations
+
+Bursting/dispersion confounding; n<=1 cannot identify endpoint mass. Coverage-linked endpoint excess with cross-gene regularization is a prospective advantage, not a measured result. Do not interpret state association as causal regulation. Random effects do not correct complete donor-state confounding. All COMMON.md restrictions apply.
+
+## Difference from each baseline
+
+scDALI: explicit donor marginal integration, EB and regulatory orientation together with the added mechanism above; continuous states and kernel testing alone are not new.
+airpart: explicit donor hierarchy/orientation and the added mechanism; cross-gene sharing, partitions and shrinkage alone are not new.
+DAESC: added mechanism above and cross-gene null-score framework; donor random effects, implicit regulatory phase and continuous covariates are established prior art.
+Closest comparator: DAESC. Required mechanism ablation is this model versus A on identical observations and Monte Carlo budget.
+",context-dependent allelic mean or heterogeneity; see specification,standalone,I,new scalar score projections are not alternative-fit slopes; native Mix orientation can flip sign,untested_or_failed,post-hoc candidates/performance; collection independent of gate,new,new,True,v3_or_native,post-hoc descriptive analysis; the registered gate stands
+J,"# J: Multiscale windows
+
+Read ../COMMON.md as a normative part of this complete standalone model.
+
+## Generative model and likelihood
+
+eta=alpha+b_i+S_i*(sum_lk theta_lk*psi_lk(t)+c_i*t); theta_lk=z_lk*u_lk; z tree-structured; u~N(0,v_l).
+
+All cell likelihoods multiply within each donor before integrating the shared Gaussian intercept, random response and donor orientation. Donor marginal likelihoods multiply across independent donors. This model is fitted on its own; no p-value from another new model is substituted, except the four prespecified internal score components in O.
+
+## Parameters, biology and priors
+
+theta: local windows; tree activation: related temporal scales.
+Transient allele regulation is local in time. Shared coverage-EB priors, orientation identifiability and proper secondary priors are specified in COMMON.md.
+
+## Inference and test
+
+multiscale tree-selection score; repeat selection for every resample. H0 removes every biological state-mean component, retaining technical and variance nuisance terms. Fit under H0 only for the primary test. Selection/tuning/combination is part of each resampled statistic. Secondary parameter estimates are labeled separately and are unavailable if not identified or implemented. Return gene_id, pvalue, effect, diagnostics including null fit, integration, artifact provenance, resample failures and p-value floor.
+
+## Assumptions, identifiability and limitations
+
+Adaptive windows and large selection search. Short pulses and reversals is a prospective advantage, not a measured result. Do not interpret state association as causal regulation. Random effects do not correct complete donor-state confounding. All COMMON.md restrictions apply.
+
+## Difference from each baseline
+
+scDALI: explicit donor marginal integration, EB and regulatory orientation together with the added mechanism above; continuous states and kernel testing alone are not new.
+airpart: explicit donor hierarchy/orientation and the added mechanism; cross-gene sharing, partitions and shrinkage alone are not new.
+DAESC: added mechanism above and cross-gene null-score framework; donor random effects, implicit regulatory phase and continuous covariates are established prior art.
+Closest comparator: scDALI. Required mechanism ablation is this model versus A on identical observations and Monte Carlo budget.
+",context-dependent allelic mean or heterogeneity; see specification,standalone,J,new scalar score projections are not alternative-fit slopes; native Mix orientation can flip sign,untested_or_failed,post-hoc candidates/performance; collection independent of gate,new,new,True,JO_FAST_20261102_R2,post-hoc descriptive analysis; the registered gate stands
+M,"# M: Learned kernel
+
+Read ../COMMON.md as a normative part of this complete standalone model.
+
+## Generative model and likelihood
+
+eta=alpha+b_i+S_i*f_g(t); f_g~GP(0,v_g*K_theta); K_theta(t,t')=sum_h w_h exp(-(t-t')^2/(2*l_h^2)).
+
+All cell likelihoods multiply within each donor before integrating the shared Gaussian intercept, random response and donor orientation. Donor marginal likelihoods multiply across independent donors. This model is fitted on its own; no p-value from another new model is substituted, except the four prespecified internal score components in O.
+
+## Parameters, biology and priors
+
+theta=(w_h,l_h): cross-fitted state metric; v_g: regulatory variance.
+Relevant state similarity is learned across genes. Shared coverage-EB priors, orientation identifiability and proper secondary priors are specified in COMMON.md.
+
+## Inference and test
+
+variance-component score for v_g=0. H0 removes every biological state-mean component, retaining technical and variance nuisance terms. Fit under H0 only for the primary test. Selection/tuning/combination is part of each resampled statistic. Secondary parameter estimates are labeled separately and are unavailable if not identified or implemented. Return gene_id, pvalue, effect, diagnostics including null fit, integration, artifact provenance, resample failures and p-value floor.
+
+## Assumptions, identifiability and limitations
+
+Learned bandwidth leakage; large dense kernels. Nonlinear state effects at useful length scales is a prospective advantage, not a measured result. Do not interpret state association as causal regulation. Random effects do not correct complete donor-state confounding. All COMMON.md restrictions apply.
+
+## Difference from each baseline
+
+scDALI: explicit donor marginal integration, EB and regulatory orientation together with the added mechanism above; continuous states and kernel testing alone are not new.
+airpart: explicit donor hierarchy/orientation and the added mechanism; cross-gene sharing, partitions and shrinkage alone are not new.
+DAESC: added mechanism above and cross-gene null-score framework; donor random effects, implicit regulatory phase and continuous covariates are established prior art.
+Closest comparator: scDALI. Required mechanism ablation is this model versus A on identical observations and Monte Carlo budget.
+",context-dependent allelic mean or heterogeneity; see specification,standalone,M,new scalar score projections are not alternative-fit slopes; native Mix orientation can flip sign,untested_or_failed,post-hoc candidates/performance; collection independent of gate,new,new,True,v3_or_native,post-hoc descriptive analysis; the registered gate stands
+N,"# N: Continuous fused lasso
+
+Read ../COMMON.md as a normative part of this complete standalone model.
+
+## Generative model and likelihood
+
+eta=alpha+b_i+S_i*(theta_g,bin(t)+c_i*t); penalty=lambda*sum_k abs(theta_k-theta_(k-1)).
+
+All cell likelihoods multiply within each donor before integrating the shared Gaussian intercept, random response and donor orientation. Donor marginal likelihoods multiply across independent donors. This model is fitted on its own; no p-value from another new model is substituted, except the four prespecified internal score components in O.
+
+## Parameters, biology and priors
+
+theta: regime levels; lambda: boundary sparsity.
+Allelic regimes change at a few boundaries. Shared coverage-EB priors, orientation identifiability and proper secondary priors are specified in COMMON.md.
+
+## Inference and test
+
+TV-selected local score improvement; rerun selection per resample. H0 removes every biological state-mean component, retaining technical and variance nuisance terms. Fit under H0 only for the primary test. Selection/tuning/combination is part of each resampled statistic. Secondary parameter estimates are labeled separately and are unavailable if not identified or implemented. Return gene_id, pvalue, effect, diagnostics including null fit, integration, artifact provenance, resample failures and p-value floor.
+
+## Assumptions, identifiability and limitations
+
+Bin resolution and selection uncertainty. Piecewise response with interpretable boundaries is a prospective advantage, not a measured result. Do not interpret state association as causal regulation. Random effects do not correct complete donor-state confounding. All COMMON.md restrictions apply.
+
+## Difference from each baseline
+
+scDALI: explicit donor marginal integration, EB and regulatory orientation together with the added mechanism above; continuous states and kernel testing alone are not new.
+airpart: explicit donor hierarchy/orientation and the added mechanism; cross-gene sharing, partitions and shrinkage alone are not new.
+DAESC: added mechanism above and cross-gene null-score framework; donor random effects, implicit regulatory phase and continuous covariates are established prior art.
+Closest comparator: airpart. Required mechanism ablation is this model versus A on identical observations and Monte Carlo budget.
+",context-dependent allelic mean or heterogeneity; see specification,standalone,N,new scalar score projections are not alternative-fit slopes; native Mix orientation can flip sign,untested_or_failed,post-hoc candidates/performance; collection independent of gate,new,new,True,v3_or_native,post-hoc descriptive analysis; the registered gate stands
+O,"# O: Omnibus
+
+Read ../COMMON.md as a normative part of this complete standalone model.
+
+## Generative model and likelihood
+
+Shared BB donor model; alternative is a finite mixture over linear, spline, GP and donor-slope response families.
+
+All cell likelihoods multiply within each donor before integrating the shared Gaussian intercept, random response and donor orientation. Donor marginal likelihoods multiply across independent donors. This model is fitted on its own; no p-value from another new model is substituted, except the four prespecified internal score components in O.
+
+## Parameters, biology and priors
+
+omega_k=1/4 fixed combination weights; family index describes response shape.
+Unknown response shape needs a calibrated ensemble. Shared coverage-EB priors, orientation identifiability and proper secondary priors are specified in COMMON.md.
+
+## Inference and test
+
+ACAT of four component p-values followed by outer calibration. H0 removes every biological state-mean component, retaining technical and variance nuisance terms. Fit under H0 only for the primary test. Selection/tuning/combination is part of each resampled statistic. Secondary parameter estimates are labeled separately and are unavailable if not identified or implemented. Return gene_id, pvalue, effect, diagnostics including null fit, integration, artifact provenance, resample failures and p-value floor.
+
+## Assumptions, identifiability and limitations
+
+ACAT is established prior art, not itself new; dependent approximate p-values need outer calibration. Robustness to unknown shape is a prospective advantage, not a measured result. Do not interpret state association as causal regulation. Random effects do not correct complete donor-state confounding. All COMMON.md restrictions apply.
+
+## Difference from each baseline
+
+scDALI: explicit donor marginal integration, EB and regulatory orientation together with the added mechanism above; continuous states and kernel testing alone are not new.
+airpart: explicit donor hierarchy/orientation and the added mechanism; cross-gene sharing, partitions and shrinkage alone are not new.
+DAESC: added mechanism above and cross-gene null-score framework; donor random effects, implicit regulatory phase and continuous covariates are established prior art.
+Closest comparator: scDALI / DAESC. Required mechanism ablation is this model versus A on identical observations and Monte Carlo budget.
+",context-dependent allelic mean or heterogeneity; see specification,standalone,O,new scalar score projections are not alternative-fit slopes; native Mix orientation can flip sign,untested_or_failed,post-hoc candidates/performance; collection independent of gate,new,new,True,JO_FAST_20261102_R2,post-hoc descriptive analysis; the registered gate stands
+airpart_day,See registered v3 specifications and native adapters.,day-group coarse differential allelic imbalance,day,airpart,new scalar score projections are not alternative-fit slopes; native Mix orientation can flip sign,not_applicable,post-hoc candidates/performance; collection independent of gate,existing,airpart,True,v3_or_native,post-hoc descriptive analysis; the registered gate stands
+daesc_bb_linear,See registered v3 specifications and native adapters.,context-dependent allelic mean or heterogeneity; see specification,linear,DAESC_BB,new scalar score projections are not alternative-fit slopes; native Mix orientation can flip sign,not_applicable,post-hoc candidates/performance; collection independent of gate,existing,DAESC-BB,True,v3_or_native,post-hoc descriptive analysis; the registered gate stands
+daesc_bb_spline,See registered v3 specifications and native adapters.,context-dependent allelic mean or heterogeneity; see specification,spline,DAESC_BB,new scalar score projections are not alternative-fit slopes; native Mix orientation can flip sign,not_applicable,post-hoc candidates/performance; collection independent of gate,existing,DAESC-BB,True,v3_or_native,post-hoc descriptive analysis; the registered gate stands
+daesc_mix_linear,See registered v3 specifications and native adapters.,context-dependent allelic mean or heterogeneity; see specification,linear,DAESC_Mix,new scalar score projections are not alternative-fit slopes; native Mix orientation can flip sign,not_applicable,post-hoc candidates/performance; collection independent of gate,existing,DAESC-Mix,True,v3_or_native,post-hoc descriptive analysis; the registered gate stands
+daesc_mix_spline,See registered v3 specifications and native adapters.,context-dependent allelic mean or heterogeneity; see specification,spline,DAESC_Mix,new scalar score projections are not alternative-fit slopes; native Mix orientation can flip sign,not_applicable,post-hoc candidates/performance; collection independent of gate,existing,DAESC-Mix,True,v3_or_native,post-hoc descriptive analysis; the registered gate stands
+scdali_linear,See registered v3 specifications and native adapters.,context-dependent allelic mean or heterogeneity; see specification,linear,scDALI,new scalar score projections are not alternative-fit slopes; native Mix orientation can flip sign,not_applicable,post-hoc candidates/performance; collection independent of gate,existing,scDALI,True,v3_or_native,post-hoc descriptive analysis; the registered gate stands
+scdali_rbf,See registered v3 specifications and native adapters.,context-dependent allelic mean or heterogeneity; see specification,rbf,scDALI,new scalar score projections are not alternative-fit slopes; native Mix orientation can flip sign,not_applicable,post-hoc candidates/performance; collection independent of gate,existing,scDALI,True,v3_or_native,post-hoc descriptive analysis; the registered gate stands

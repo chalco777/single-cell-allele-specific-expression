@@ -1,0 +1,51 @@
+{
+  "new_model_fits": 0,
+  "new_simulated_counts": 0,
+  "methods": [
+    "E",
+    "airpart_day",
+    "O",
+    "daesc_mix_linear",
+    "daesc_mix_spline"
+  ],
+  "exclusive_E_fixed_component_smaller": 57,
+  "exclusive_E_fixed_improves_over_A": 60,
+  "exclusive_E_heterogeneous_component_matches_A": 61,
+  "E_hypothesis": "Spline trajectory plus three learned donor-factor-by-state interactions; target chromosome excluded.",
+  "airpart_hypothesis": "Categorical day0/day1/day2/day3 plus fixed donor covariates; no cross-gene partitioning in this nogroup run.",
+  "read_thinning_is_independent_replication": false,
+  "FDR_family_bootstrap": [
+    {
+      "method": "E",
+      "mean_fdr": 0.0382777777777778,
+      "ci_low": 0.035782986111111116,
+      "ci_high": 0.040854210069444466
+    },
+    {
+      "method": "airpart_day",
+      "mean_fdr": 0.04850570436507939,
+      "ci_low": 0.04556073288690479,
+      "ci_high": 0.05139807787698411
+    },
+    {
+      "method": "O",
+      "mean_fdr": 0.04197792658730158,
+      "ci_low": 0.03953984375,
+      "ci_high": 0.0444861359126984
+    },
+    {
+      "method": "daesc_mix_linear",
+      "mean_fdr": 0.0716034226190476,
+      "ci_low": 0.06814236111111112,
+      "ci_high": 0.07494725942460316
+    },
+    {
+      "method": "daesc_mix_spline",
+      "mean_fdr": 0.09148201884920637,
+      "ci_low": 0.08804412202380957,
+      "ci_high": 0.09494076450892856
+    }
+  ],
+  "real_original_rows_checked": 5414,
+  "source_code_sha256": "3293b1e1d777749eb4de233e40e1ab8883bf1212d54d896a07e6cbabfeab73fd"
+}

@@ -1,0 +1,10 @@
+method,set,genes,reference_tested,reference_positive,reference_non_significant,reference_unknown
+O,all,402,189,120,69,213
+O,exclusive,5,3,2,1,2
+O,supported,397,186,118,68,211
+daesc_mix_linear,all,387,184,110,74,203
+daesc_mix_linear,exclusive,18,6,3,3,12
+daesc_mix_linear,supported,369,178,107,71,191
+daesc_mix_spline,all,445,202,115,87,243
+daesc_mix_spline,exclusive,70,25,5,20,45
+daesc_mix_spline,supported,375,177,110,67,198

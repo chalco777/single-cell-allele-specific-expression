@@ -1,0 +1,20 @@
+{
+  "methods_in_calculation": 19,
+  "methods_displayed": 17,
+  "hidden": [
+    "H_score_v1",
+    "airpart_day"
+  ],
+  "chromosome_blocks": 22,
+  "resamples": 20000,
+  "seed": 20261116,
+  "refits": 0,
+  "BH_recomputed_per_resample": false,
+  "meaning": "Composition sensitivity conditional on fixed gene-level candidate calls, not sampling uncertainty of discovery sets, biological precision, or FDR.",
+  "warning": "Chromosomes may share donor and learned-feature dependence; percentile ranges are descriptive robustness intervals, not validated confidence intervals for model performance.",
+  "source_sha256": {
+    "full": "ea178747102b21df8e1f4ad74aa23470c50d7371fa035c2281d18dde8c49845b",
+    "reads_half": "1680a41e896992ef9573c8c1af85ce0abad478e249de9f977288abaa982af5c6",
+    "reads_quarter": "58f5e751307d4ead00c7e6043150bb3dffb4977f402e3c1cbf64b13172da7ab1"
+  }
+}

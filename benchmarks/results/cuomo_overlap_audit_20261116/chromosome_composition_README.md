@@ -1,0 +1,11 @@
+# Incertidumbre y composición de genes
+
+Se conservaron las llamadas originales a BH q ≤ 0,05 y los 19 métodos, incluidos H y airpart. Se remuestrearon de forma emparejada los 22 cromosomas autosómicos representados en los 2.707 genes, con 20.000 muestras de 22 cromosomas con reemplazo, seed 20261116. En cada muestra se recalcularon las fracciones de candidatos exclusivos, sin reajustar modelos ni recalcular BH. También se dejó fuera cada cromosoma por turno.
+
+Esto mide sensibilidad a la composición cromosómica condicionada a las listas guardadas. No estima la incertidumbre de p-valores, listas de descubrimientos, precisión biológica o FDR. Los cromosomas comparten donantes y características aprendidas; sus rangos percentiles no deben presentarse como intervalos de confianza validados para el rendimiento de los modelos. Un bootstrap de genes individuales impondría independencia aún menos defendible. Para incertidumbre de las listas respecto de la cohorte sería necesario remuestrear donantes y reajustar todos los métodos con el mismo procedimiento.
+
+Datos completos: O 1,24% exclusivo, Mix lineal 4,65%, Mix spline 15,73%, E 13,65%. Rangos percentiles de composición: O 0,42–2,27%; Mix lineal 2,66–6,65%; Mix spline 11,72–19,52%; E 10,55–16,74%. Las diferencias emparejadas respecto de O son lineal +3,41 puntos [0,98,5,80] y spline +14,49 [10,18,18,50]. La diferencia spline−E es +2,08 puntos [-2,68,6,34], sin separación clara bajo este remuestreo. No son pruebas de falsedad de genes exclusivos.
+
+La superior exclusividad de Mix respecto de O permanece al dejar fuera cualquiera de los 22 cromosomas. Sin embargo, a un cuarto de profundidad los rangos emparejados de composición cruzan cero, y E tiene más exclusividad que Mix spline a media profundidad y a un cuarto. Por tanto, no es defendible decir que DAESC sea el método más exclusivo siempre o frente a todos los demás.
+
+Recomendación de presentación: mantener la figura como descripción exacta de listas observadas. Para una crítica de control de error, mostrar las simulaciones de FDR con sus intervalos por bloques y la sensibilidad a convergencia, en lugar de colocar un bootstrap de composición como si validara falsos positivos reales.

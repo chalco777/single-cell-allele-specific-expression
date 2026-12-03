@@ -1,0 +1,32 @@
+{
+  "reviewed_utc": "2026-11-05T22:21:34.590167+00:00",
+  "job": "1537167",
+  "H_revision": "H-dynamic-dispersion-cluster-score-v1",
+  "H_revision_hash": "864e5fa947a721a34b3431f4ddd13288ba107fad1e6d1ddb39d1e117ef9fb377",
+  "legacy_H_used": false,
+  "figure_count": 6,
+  "visual_review": "All six regenerated PNGs directly viewed by primary agent; labels/legends/notes unclipped. Combined PDF creation verified six pages.",
+  "real_figure_checks": 909,
+  "null_laws": 5,
+  "joint_replication_blocks": 200,
+  "power_means_preserved": 190,
+  "paired_intervals_checked": 1710,
+  "scenario_fdr_rows": 1026,
+  "H_fresh_comparable_strata_complete": 54,
+  "figure_sha256": {
+    "figures/cuomo_20261105/01_candidate_yield_and_overlap.png": "e9169164992597c3dfdf4f1ddeff63048590c65977e14cd0fc93136fae8a9641",
+    "figures/cuomo_20261105/01_candidate_yield_and_overlap.pdf": "445558efa4888c97ae3267558c7299305fecf2486c001838af092a575e70bc62",
+    "figures/cuomo_20261105/02_read_depth_robustness.png": "2b0911896b0871784ed1873f2a63d77514de5a273a19246d875bfa6b6999915b",
+    "figures/cuomo_20261105/02_read_depth_robustness.pdf": "12b36e986f5157bb650d79d1b4405413ca7914b6cfff650c5c702896ef857e07",
+    "figures/cuomo_20261105/03_donor_replication.png": "6a7685e5b7c0b48d473e0bc3c8675aeae26c693ee778b13bf1690eaa37fc230e",
+    "figures/cuomo_20261105/03_donor_replication.pdf": "2adc8850409ee537197a48e31ce5a166bb44c4a041926513db3d20944bd926d7",
+    "benchmarks/results/cuomo_null_audit_20261105/01_reference_agreement.png": "e9fe6cf4237f55466240a3f466ef68b21100aa26ee3ec7ac637d0c1bf06cac16",
+    "benchmarks/results/cuomo_null_audit_20261105/01_reference_agreement.pdf": "6a51806bb80061f82b33548f4a0a0d5aef859f40cc76c0774e0afc060a4d4992",
+    "benchmarks/results/cuomo_null_audit_20261105/02_calibration_and_power.png": "2ed928537c088140352e4d16003c195f8c1d14c365a2160f6599c39cc216725d",
+    "benchmarks/results/cuomo_null_audit_20261105/02_calibration_and_power.pdf": "4366c1008c2ddc99f20283542697a0e10b8f00bafbfd6d77ea80d0a484632066",
+    "benchmarks/results/cuomo_null_audit_20261105/03_paired_power_differences.png": "edf9fd1cea15fb88a6237edc033f16c4bc28b57f8d3f3b28089f9e82ed837aa9",
+    "benchmarks/results/cuomo_null_audit_20261105/03_paired_power_differences.pdf": "96bd6131438abdd8926a6d2b860aafe6b7f79a5a04c79052f7f34ed41573770f",
+    "figures/cuomo_20261105/Cuomo_six_figures_H_score_v1.pdf": "ba613c2f93103798aea92b1cd4fcb2c3f666955a9026393aa67c4c725d2146e0"
+  },
+  "audit_code_sha256": "711743baa37ad3b939dbb02504d709843bebc94cad64ca9eb570de92fe810a9b"
+}

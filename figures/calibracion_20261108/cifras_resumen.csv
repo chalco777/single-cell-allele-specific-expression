@@ -1,0 +1,5 @@
+namespace,subset,method,estimate,ci_low,ci_high,mc_se,independent_blocks,weighting
+shared,basic,H_score_v1,0.0452307692307692,0.0437689102564102,0.0466794871794871,0.0007575542943897,200,equal null mechanisms and coverage; repetitions within same law pooled
+shared,basic,O,0.0502179487179487,0.0487692307692307,0.0516538461538461,0.0007488335291591,200,equal null mechanisms and coverage; repetitions within same law pooled
+shared,stress,H_score_v1,0.0459023132664436,0.0436071139910813,0.0481620889074693,0.0011597905218271,200,equal null mechanisms and coverage; repetitions within same law pooled
+shared,stress,O,0.0726935618729097,0.0699331068840579,0.0755620192307692,0.0014653810916087,200,equal null mechanisms and coverage; repetitions within same law pooled

@@ -1,0 +1,13 @@
+# Run from project root; keep all new R packages in the workspace.
+options(timeout=15, repos=c(CRAN="https://cloud.r-project.org"))
+lib <- normalizePath(".r-library", mustWork=FALSE)
+dir.create(lib, recursive=TRUE, showWarnings=FALSE)
+.libPaths(c(lib, .libPaths()))
+if (!requireNamespace("BiocManager", quietly=TRUE)) install.packages("BiocManager", lib=lib)
+if (!requireNamespace("remotes", quietly=TRUE)) install.packages("remotes", lib=lib)
+attempt <- function(expr) tryCatch(expr, error=function(e) message(conditionMessage(e)))
+attempt(BiocManager::install("airpart", lib=lib, ask=FALSE, update=FALSE))
+attempt(remotes::install_github("gqi/DAESC", lib=lib, upgrade="never", dependencies=NA))
+ok <- vapply(c("airpart", "DAESC"), requireNamespace, logical(1), quietly=TRUE)
+print(ok)
+quit(status=if(all(ok)) 0 else 1)

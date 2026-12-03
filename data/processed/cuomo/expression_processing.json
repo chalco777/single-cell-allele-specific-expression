@@ -1,0 +1,10 @@
+{
+  "expression_rows": 11231,
+  "selected_genes_stored": 7425,
+  "variable_features": 1000,
+  "cells": 30474,
+  "normalization": "log1p(estimated expression counts / endogenous library total * 10000)",
+  "feature_selection": "1000 largest log-normalized variances, without allele counts",
+  "pca_variance_explained": 0.46908825635910034,
+  "seconds": 2442.0103202499995
+}

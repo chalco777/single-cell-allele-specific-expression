@@ -1,0 +1,55 @@
+{
+  "destination": "benchmarks/results/cuomo_pseudotime/input",
+  "files": [
+    {
+      "name": "counts.npz",
+      "bytes": 56881040,
+      "sha256": "13a6305861dab0dd6d00b343b951528ac5743805dc97845ec467f45223ee65bd",
+      "parts": [
+        "counts.npz.part000",
+        "counts.npz.part001"
+      ],
+      "packed_sha256": {
+        "counts.npz.part000": "b9bd931de1d7b42a6bdacc73072c62d5beb077ec7e287aa81d2686e0653543f4",
+        "counts.npz.part001": "47bff8bda7e6e366547e9920f1219b2eed9c81e8af81dc49bfb5c5f0aff760c0"
+      },
+      "encoding": "binary"
+    },
+    {
+      "name": "cells.tsv",
+      "bytes": 36062856,
+      "sha256": "2217e426ed0d361e293858acc373a85a41586cbc1696e5b4823a785b19c558d7",
+      "parts": [
+        "cells.tsv.gz"
+      ],
+      "packed_sha256": {
+        "cells.tsv.gz": "1ed2558d44cb824700ac09559f1c5dec3391ab2cad083ee237720da8314ff582"
+      },
+      "encoding": "gzip"
+    },
+    {
+      "name": "genes.tsv",
+      "bytes": 250514,
+      "sha256": "4a25b8c13c77316babb293acd357ef17fb7e3e5b1382b7a424dc3205207a2e23",
+      "parts": [
+        "genes.tsv"
+      ],
+      "packed_sha256": {
+        "genes.tsv": "4a25b8c13c77316babb293acd357ef17fb7e3e5b1382b7a424dc3205207a2e23"
+      },
+      "encoding": "binary"
+    },
+    {
+      "name": "manifest.json",
+      "bytes": 493,
+      "sha256": "043983a1102d9c6bbc2ca9c0b5480b478f58708efbb14376f378da99cdc27861",
+      "parts": [
+        "manifest.json"
+      ],
+      "packed_sha256": {
+        "manifest.json": "043983a1102d9c6bbc2ca9c0b5480b478f58708efbb14376f378da99cdc27861"
+      },
+      "encoding": "binary"
+    }
+  ]
+}

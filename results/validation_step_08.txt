@@ -1,0 +1,37 @@
+Matplotlib is building the font cache; this may take a moment.
+namespace subset     method  estimate   ci_low  ci_high    mc_se  independent_blocks                                                              weighting
+   shared  basic H_score_v1  0.045231 0.043769 0.046679 0.000758                 200 equal null mechanisms and coverage; repetitions within same law pooled
+   shared  basic          O  0.050218 0.048769 0.051654 0.000749                 200 equal null mechanisms and coverage; repetitions within same law pooled
+   shared stress H_score_v1  0.045902 0.043607 0.048162 0.001160                 200 equal null mechanisms and coverage; repetitions within same law pooled
+   shared stress          O  0.072694 0.069933 0.075562 0.001465                 200 equal null mechanisms and coverage; repetitions within same law pooled
+WORST INVALID method
+daesc_mix_spline    0.067000
+daesc_mix_linear    0.051000
+daesc_bb_spline     0.049000
+daesc_bb_linear     0.046500
+C                   0.027692
+scdali_rbf          0.000500
+scdali_linear       0.000500
+N                   0.000000
+FDR                       mean       max
+method                              
+A                 0.044762  0.310000
+B                 0.042043  0.110000
+C                 0.041179  0.110000
+D                 0.039319  0.070000
+E                 0.046340  0.335000
+F                 0.040906  0.100000
+H_score_v1        0.010651  0.027417
+I                 0.040378  0.080000
+J                 0.022187  0.140000
+M                 0.023168  0.080000
+N                 0.041914  0.080000
+O                 0.048332  0.305000
+airpart_day       0.052190  0.155000
+daesc_bb_linear   0.042826  0.110000
+daesc_bb_spline   0.044576  0.170000
+daesc_mix_linear  0.082907  0.420000
+daesc_mix_spline  0.116132  0.755000
+scdali_linear     0.046764  0.077500
+scdali_rbf        0.046102  0.071000
+OUTPUT /Users/adrianchalco/Documents/sc2_project/deliverables/github_public_20261203/repo/figures/calibracion_20261108

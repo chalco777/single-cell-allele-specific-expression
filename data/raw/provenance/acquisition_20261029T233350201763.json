@@ -1,0 +1,13 @@
+{
+  "record": 3625024,
+  "retrieved_utc": "2026-10-29T23:33:50.201747+00:00",
+  "files": [
+    {
+      "file": "data/raw/zenodo_3625024/ase_aggregated_by_donor_open_access_lines.tar.gz",
+      "bytes": 844713352,
+      "sha256": "91eea639799f79a64cff28ced0d109305c4690f843a3854693dcfd411fde1c22",
+      "source_checksum": "md5:bb2e523b113a884186d53ed6562df27a",
+      "url": "https://zenodo.org/api/records/3625024/files/ase_aggregated_by_donor_open_access_lines.tar.gz/content"
+    }
+  ]
+}

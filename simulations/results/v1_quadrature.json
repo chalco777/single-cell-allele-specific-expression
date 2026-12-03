@@ -1,0 +1,442 @@
+[
+  {
+    "generating_donor_sd": 0.4,
+    "cells_per_donor": 25,
+    "nodes": 15,
+    "fit": {
+      "theta": [
+        -0.02280939252785934,
+        0.8050835254319997,
+        2.871103129813605,
+        -0.7753479955985871,
+        -1.786790765161532,
+        0.5791097265153781
+      ],
+      "beta": [
+        -0.02280939252785934,
+        0.8050835254319997
+      ],
+      "concentration": 17.656484855586744,
+      "donor_sd": 0.46054348600351985,
+      "dropout_coef": [
+        -1.786790765161532,
+        0.5791097265153781
+      ],
+      "loglik": -1463.234474172952,
+      "objective": 1463.234474172952,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "gradient_max": 1.2373044493863006e-05,
+      "boundary_parameters": [],
+      "seconds": 0.16560349999781465,
+      "attempts": [
+        {
+          "success": true,
+          "objective": 1463.2344741729992,
+          "iterations": 15,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "success": true,
+          "objective": 1463.234474172952,
+          "iterations": 14,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "success": true,
+          "objective": 1463.2344741730822,
+          "iterations": 13,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        }
+      ]
+    },
+    "adaptive_loglik_at_fit": -1463.5278062227644,
+    "integration_error_estimate": 3.7627967294944384e-10,
+    "fixed_minus_adaptive_loglik": 0.29333204981230665
+  },
+  {
+    "generating_donor_sd": 0.4,
+    "cells_per_donor": 25,
+    "nodes": 25,
+    "fit": {
+      "theta": [
+        -0.05678800261390944,
+        0.808909442947218,
+        2.8621443315687936,
+        -0.801532845669462,
+        -1.7872701438118672,
+        0.5790999138032223
+      ],
+      "beta": [
+        -0.05678800261390944,
+        0.808909442947218
+      ],
+      "concentration": 17.499010414168676,
+      "donor_sd": 0.44864073976602403,
+      "dropout_coef": [
+        -1.7872701438118672,
+        0.5790999138032223
+      ],
+      "loglik": -1463.588904826791,
+      "objective": 1463.588904826791,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "gradient_max": 2.0392839392036066e-05,
+      "boundary_parameters": [],
+      "seconds": 0.22764208299849997,
+      "attempts": [
+        {
+          "success": true,
+          "objective": 1463.5889048268973,
+          "iterations": 13,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "success": true,
+          "objective": 1463.588904826791,
+          "iterations": 17,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "success": true,
+          "objective": 1463.588904826815,
+          "iterations": 15,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        }
+      ]
+    },
+    "adaptive_loglik_at_fit": -1463.5132634759568,
+    "integration_error_estimate": 2.3056829019554425e-10,
+    "fixed_minus_adaptive_loglik": -0.07564135083407564
+  },
+  {
+    "generating_donor_sd": 0.4,
+    "cells_per_donor": 25,
+    "nodes": 45,
+    "fit": {
+      "theta": [
+        -0.04199258978540463,
+        0.8088170492800787,
+        2.8651275955600273,
+        -0.7971237316380272,
+        -1.7873197391182192,
+        0.5791173738119784
+      ],
+      "beta": [
+        -0.04199258978540463,
+        0.8088170492800787
+      ],
+      "concentration": 17.55129252871905,
+      "donor_sd": 0.4506232152153034,
+      "dropout_coef": [
+        -1.7873197391182192,
+        0.5791173738119784
+      ],
+      "loglik": -1463.5030700446987,
+      "objective": 1463.5030700446987,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "gradient_max": 1.1881608618091732e-05,
+      "boundary_parameters": [],
+      "seconds": 0.32256108300134656,
+      "attempts": [
+        {
+          "success": true,
+          "objective": 1463.5030700446987,
+          "iterations": 13,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "success": true,
+          "objective": 1463.5030700447523,
+          "iterations": 14,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "success": true,
+          "objective": 1463.5030700447337,
+          "iterations": 10,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        }
+      ]
+    },
+    "adaptive_loglik_at_fit": -1463.504030685224,
+    "integration_error_estimate": 2.6379454816285314e-10,
+    "fixed_minus_adaptive_loglik": 0.0009606405253634875
+  },
+  {
+    "generating_donor_sd": 0.4,
+    "cells_per_donor": 25,
+    "nodes": 75,
+    "fit": {
+      "theta": [
+        -0.04270480158424272,
+        0.8088011100680662,
+        2.865081475893325,
+        -0.7970339539667929,
+        -1.787312687535669,
+        0.5791161430808356
+      ],
+      "beta": [
+        -0.04270480158424272,
+        0.8088011100680662
+      ],
+      "concentration": 17.550483087623153,
+      "donor_sd": 0.45066367293424225,
+      "dropout_coef": [
+        -1.787312687535669,
+        0.5791161430808356
+      ],
+      "loglik": -1463.50401827302,
+      "objective": 1463.50401827302,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "gradient_max": 1.6199888832835185e-05,
+      "boundary_parameters": [],
+      "seconds": 0.5205799590003153,
+      "attempts": [
+        {
+          "success": true,
+          "objective": 1463.50401827302,
+          "iterations": 13,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "success": true,
+          "objective": 1463.5040182730236,
+          "iterations": 14,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "success": true,
+          "objective": 1463.5040182735484,
+          "iterations": 10,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        }
+      ]
+    },
+    "adaptive_loglik_at_fit": -1463.5040079259895,
+    "integration_error_estimate": 2.6478286222126647e-10,
+    "fixed_minus_adaptive_loglik": -1.0347030411139713e-05
+  },
+  {
+    "generating_donor_sd": 0.9,
+    "cells_per_donor": 100,
+    "nodes": 15,
+    "fit": {
+      "theta": [
+        0.5451504344227321,
+        0.8803794087055774,
+        2.9258346729906157,
+        -0.29419870417914024,
+        -1.8307416333980278,
+        0.5296014861421002
+      ],
+      "beta": [
+        0.5451504344227321,
+        0.8803794087055774
+      ],
+      "concentration": 18.64978602792722,
+      "donor_sd": 0.745128416601856,
+      "dropout_coef": [
+        -1.8307416333980278,
+        0.5296014861421002
+      ],
+      "loglik": -5513.585331278897,
+      "objective": 5513.585331278897,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "gradient_max": 0.0009331864565894354,
+      "boundary_parameters": [],
+      "seconds": 0.5817213330010418,
+      "attempts": [
+        {
+          "success": true,
+          "objective": 5520.386359702305,
+          "iterations": 16,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "success": true,
+          "objective": 5532.889862300261,
+          "iterations": 17,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "success": true,
+          "objective": 5513.585331278897,
+          "iterations": 12,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        }
+      ]
+    },
+    "adaptive_loglik_at_fit": -5510.196740496383,
+    "integration_error_estimate": 1.2052484589128658e-10,
+    "fixed_minus_adaptive_loglik": -3.388590782513347
+  },
+  {
+    "generating_donor_sd": 0.9,
+    "cells_per_donor": 100,
+    "nodes": 25,
+    "fit": {
+      "theta": [
+        0.7789309349556615,
+        0.8728047061787142,
+        2.9358711862174216,
+        -0.3234421218686208,
+        -1.834673464452513,
+        0.5292802361838455
+      ],
+      "beta": [
+        0.7789309349556615,
+        0.8728047061787142
+      ],
+      "concentration": 18.837907313816824,
+      "donor_sd": 0.7236538404423797,
+      "dropout_coef": [
+        -1.834673464452513,
+        0.5292802361838455
+      ],
+      "loglik": -5519.01316282411,
+      "objective": 5519.01316282411,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "gradient_max": 0.00014938327861108158,
+      "boundary_parameters": [],
+      "seconds": 1.025599874999898,
+      "attempts": [
+        {
+          "success": true,
+          "objective": 5523.822814035875,
+          "iterations": 18,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "success": true,
+          "objective": 5537.846631163804,
+          "iterations": 20,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "success": true,
+          "objective": 5519.01316282411,
+          "iterations": 14,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        }
+      ]
+    },
+    "adaptive_loglik_at_fit": -5515.6392585137555,
+    "integration_error_estimate": 1.5744794711191117e-10,
+    "fixed_minus_adaptive_loglik": -3.3739043103541917
+  },
+  {
+    "generating_donor_sd": 0.9,
+    "cells_per_donor": 100,
+    "nodes": 45,
+    "fit": {
+      "theta": [
+        0.3455329395452268,
+        0.878100733369823,
+        2.951709476799729,
+        -0.25418945451508596,
+        -1.8308786985367858,
+        0.529616817127741
+      ],
+      "beta": [
+        0.3455329395452268,
+        0.878100733369823
+      ],
+      "concentration": 19.138642845549942,
+      "donor_sd": 0.7755448576523422,
+      "dropout_coef": [
+        -1.8308786985367858,
+        0.529616817127741
+      ],
+      "loglik": -5505.852209136829,
+      "objective": 5505.852209136829,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "gradient_max": 0.0019817320843831254,
+      "boundary_parameters": [],
+      "seconds": 2.385374124998634,
+      "attempts": [
+        {
+          "success": true,
+          "objective": 5508.297074981769,
+          "iterations": 16,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "success": true,
+          "objective": 5515.780260599013,
+          "iterations": 33,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "success": true,
+          "objective": 5505.852209136829,
+          "iterations": 13,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        }
+      ]
+    },
+    "adaptive_loglik_at_fit": -5506.997072315958,
+    "integration_error_estimate": 1.866055392423733e-10,
+    "fixed_minus_adaptive_loglik": 1.1448631791290609
+  },
+  {
+    "generating_donor_sd": 0.9,
+    "cells_per_donor": 100,
+    "nodes": 75,
+    "fit": {
+      "theta": [
+        0.10419470069557249,
+        0.8750080395251945,
+        2.961190689360358,
+        -0.18505462453187738,
+        -1.8318098831432894,
+        0.5309039197723044
+      ],
+      "beta": [
+        0.10419470069557249,
+        0.8750080395251945
+      ],
+      "concentration": 19.32096333034395,
+      "donor_sd": 0.8310588864095972,
+      "dropout_coef": [
+        -1.8318098831432894,
+        0.5309039197723044
+      ],
+      "loglik": -5502.822139916646,
+      "objective": 5502.822139916646,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "gradient_max": 0.00013791405505692023,
+      "boundary_parameters": [],
+      "seconds": 3.337376374998712,
+      "attempts": [
+        {
+          "success": true,
+          "objective": 5502.822139916646,
+          "iterations": 17,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "success": true,
+          "objective": 5512.7052776614155,
+          "iterations": 22,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "success": true,
+          "objective": 5508.0245239726955,
+          "iterations": 15,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        }
+      ]
+    },
+    "adaptive_loglik_at_fit": -5505.3434385221435,
+    "integration_error_estimate": 7.494159114108904e-11,
+    "fixed_minus_adaptive_loglik": 2.5212986054975772
+  }
+]

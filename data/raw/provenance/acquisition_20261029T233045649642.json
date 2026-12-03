@@ -1,0 +1,13 @@
+{
+  "record": 3625024,
+  "retrieved_utc": "2026-10-29T23:30:45.649633+00:00",
+  "files": [
+    {
+      "file": "data/raw/zenodo_3625024/cell_metadata_cols.tsv",
+      "bytes": 40856728,
+      "sha256": "35c6c5bc9306fe5982040c1bf9397a45fce8cc8a513f03bb3291dd282b63d294",
+      "source_checksum": "md5:c2e1fd0b1b268047bdcbdbb2f6dab0cb",
+      "url": "https://zenodo.org/api/records/3625024/files/cell_metadata_cols.tsv/content"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+Matplotlib is building the font cache; this may take a moment.
+MODE shared_counts_paired
+          method    power      fdr  worst_scenario_fdr
+               O 0.625625 0.041978            0.121357
+daesc_mix_spline 0.613924 0.091482            0.242214
+               A 0.588194 0.037441            0.117333
+               I 0.584410 0.040321            0.079167
+daesc_mix_linear 0.581701 0.071603            0.147250
+      scdali_rbf 0.578785 0.045198            0.071000
+               B 0.577396 0.040215            0.063667
+               F 0.561285 0.039248            0.057500
+     airpart_day 0.561146 0.048506            0.089500
+               E 0.556354 0.038278            0.141250
+ daesc_bb_spline 0.552014 0.040460            0.082000
+               C 0.550625 0.038722            0.060000
+               D 0.537951 0.037776            0.057083
+               J 0.537674 0.019439            0.109500
+   scdali_linear 0.530521 0.046880            0.077500
+               M 0.520451 0.021273            0.039167
+ daesc_bb_linear 0.520035 0.040679            0.069250
+               N 0.495868 0.040903            0.061250
+      H_score_v1 0.414965 0.011566            0.027417
+Saved figures in /Users/adrianchalco/Documents/sc2_project/deliverables/github_public_20261203/repo/figures/calibracion_20261108

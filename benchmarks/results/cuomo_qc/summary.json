@@ -1,0 +1,10 @@
+{
+  "cells": 30474,
+  "donors": 104,
+  "genes": 9530,
+  "positive_selected_cell_snp_observations": 38871948,
+  "sampled_histogram_observations": 500000,
+  "selected_read_snp_observations": 319044865,
+  "endpoint_fraction_positive": 0.6621992291201871,
+  "caveat": "Descriptive source counts before monoallelic genotype-QC surrogate. No absolute real-data false-positive labels."
+}

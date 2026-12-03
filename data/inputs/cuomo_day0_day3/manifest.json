@@ -1,0 +1,9 @@
+{
+  "genes": 2707,
+  "cells": 15298,
+  "biological_donors": 104,
+  "context": "day0 versus day3",
+  "total_read_site_observations": 117341759,
+  "counts_sha256": "a49e1b8c7ba4eb9553638fe85173cdce5ea0cde472a50485d714bcb2e8ff44b1",
+  "protocol_sha256": "c739a5775e1c1893face7ccb4080e397dd3b8d325190dfd202244eca30b156ac"
+}

@@ -1,0 +1,32 @@
+test_fixed_draw_reproducibility_and_resolution (test_h_score.ScoreTests.test_fixed_draw_reproducibility_and_resolution) ... ok
+test_gaussian_cluster_null (test_h_score.ScoreTests.test_gaussian_cluster_null) ... ok
+test_mean_and_variance_scores_are_likelihood_derivatives (test_h_score.ScoreTests.test_mean_and_variance_scores_are_likelihood_derivatives) ... ok
+test_positive_signal_and_too_few_donors (test_h_score.ScoreTests.test_positive_signal_and_too_few_donors) ... ok
+test_acat_equal_inputs_and_extreme_tails (test_jo_fast.FastJOTests.test_acat_equal_inputs_and_extreme_tails) ... ok
+test_batched_score_matches_existing_analytic_mean (test_jo_fast.FastJOTests.test_batched_score_matches_existing_analytic_mean) ... ok
+test_both_interfaces_and_no_permutation_fallback (test_jo_fast.FastJOTests.test_both_interfaces_and_no_permutation_fallback) ... ok
+test_chisquare_and_davies_reference (test_jo_fast.FastJOTests.test_chisquare_and_davies_reference) ... ok
+test_combined_nuisance_gradient_matches_original_likelihood (test_jo_fast.FastJOTests.test_combined_nuisance_gradient_matches_original_likelihood) ... ok
+test_quasi_information_matches_beta_binomial_simulation (test_jo_fast.FastJOTests.test_quasi_information_matches_beta_binomial_simulation) ... ok
+test_tree_is_orthogonal_and_weights_control_union (test_jo_fast.FastJOTests.test_tree_is_orthogonal_and_weights_control_union) ... ok
+test_standalone_sequential_interfaces (test_v3.FullInterfaceTests.test_standalone_sequential_interfaces) ... ok
+test_zero_totals_uninformative (test_v3.FullInterfaceTests.test_zero_totals_uninformative) ... ok
+test_global_mapping_before_gene_mask (test_v3.GlobalPermutationTests.test_global_mapping_before_gene_mask) ... ok
+test_bc_empirical_uniform_null (test_v3.SequentialAnalyticTests.test_bc_empirical_uniform_null) ... ok
+test_bc_valid_terminal_cases (test_v3.SequentialAnalyticTests.test_bc_valid_terminal_cases) ... ok
+test_davies_independent_convolution (test_v3.SequentialAnalyticTests.test_davies_independent_convolution) ... ok
+test_fixed_nuisance_recomputes_posterior (test_v3.SequentialAnalyticTests.test_fixed_nuisance_recomputes_posterior) ... ok
+test_all_mechanisms_finite_and_distinct (test_v3.V3Tests.test_all_mechanisms_finite_and_distinct) ... ok
+test_atomic_provenance_lock (test_v3.V3Tests.test_atomic_provenance_lock) ... ok
+test_dynamic_gradient (test_v3.V3Tests.test_dynamic_gradient) ... ok
+test_endpoint_gradient (test_v3.V3Tests.test_endpoint_gradient) ... ok
+test_gene_validation (test_v3.V3Tests.test_gene_validation) ... ok
+test_gradient_and_integration (test_v3.V3Tests.test_gradient_and_integration) ... ok
+test_hmm_target_exclusion (test_v3.V3Tests.test_hmm_target_exclusion) ... ok
+test_terms_independent_bb (test_v3.V3Tests.test_terms_independent_bb) ... ok
+test_ties_and_permutation_ranks (test_v3.V3Tests.test_ties_and_permutation_ranks) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 4.796s
+
+OK

@@ -1,0 +1,715 @@
+
+--- PAGE 1 ---
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+HHS Public Access
+Author manuscript
+Trends Genet . Author manuscript; available in PMC 2025 November 01.
+Published in final edited form as:
+Trends Genet . 2024 November ; 40(11): 939–949. doi:10.1016/j.tig.2024.07.003.
+Computational Methods for Allele-Specific Expression in Single
+Cells
+Guanghao Qi1,5,*
+, Alexis Battle2,3,4,5,*
+1Department of Biostatistics, University of Washington, Seattle, WA 98195
+2Department of Biomedical Engineering, Johns Hopkins University, Baltimore, MD 21218
+3Department of Computer Science, Johns Hopkins University, Baltimore, MD 21218
+4Department of Genetic Medicine, Johns Hopkins University, Baltimore, MD 21205
+5Both authors contributed equally
+Abstract
+Allele-specific expression (ASE) is a powerful signal to investigate multiple molecular
+mechanisms such as cis-regulatory effects and imprinting. Single-cell RNA-sequencing (scRNA-
+seq) have advanced ASE characterization to the resolution of individual cells. In this paper, we
+review the computational methods for processing and analyzing single-cell ASE data. We first
+describe a bioinformatics pipeline to obtain ASE counts from raw reads synthesized from previous
+literature. We then discuss statistical methods for detecting allelic imbalance and its variability
+across conditions using scRNA-seq data. In addition, we describe other methods that use single-
+cell ASE to address specific biological questions. Finally, we discuss future directions and
+emphasize the need for an integrated, optimized bioinformatics pipeline, and further development
+of statistical methods for different technologies.
+Allele-Specific Expression in Single-Cell RNA-seq
+Allele-specific expression (ASE, see Glossary), measured by RNA-sequencing (RNA-seq),
+quantifies the expression of two parental alleles in a diploid individual (Figure 1). ASE
+is a powerful tool to study multiple regulatory mechanisms. One of them is cis-regulatory
+genetic variation [1–5], since each allele at the locus will only regulate the gene on the same
+parental copy in cis. Previous studies have incorporated ASE data to improve cis-eQTL
+identification [4–6], fine-mapping [4,7], and genetic prediction of gene expression [4].
+Another mechanism of gene regulation affecting ASE is epigenetic factors such as DNA
+methylation and histone modification. This is typically manifested by allelic expression that
+*
+Correspondence to Guanghao Qi (gqi@uw.edu) and Alexis Battle (ajbattle@jhu.edu).
+Publisher's Disclaimer: This is a PDF file of an unedited manuscript that has been accepted for publication. As a service to our
+customers we are providing this early version of the manuscript. The manuscript will undergo copyediting, typesetting, and review
+of the resulting proof before it is published in its final form. Please note that during the production process errors may be discovered
+which could affect the content, and all legal disclaimers that apply to the journal pertain.
+Declaration of Interests
+AB is a co-founder of CellCipher, Inc, is a shareholder in Alphabet, Inc, and has consulted for Third Rock Ventures, LLC. The other
+author declares no competing interests.
+
+--- PAGE 2 ---
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+Qi and Battle Page 2
+depends on parent-of-origin. A well-studied example is genomic imprinting where one of
+the parental alleles is silenced [8,9]. ASE can also be used to study nonsense-mediated
+decay (degradation of mRNAs that harbor a premature termination codon) [3,10].
+ASE can vary substantially based on contexts, reflecting interaction between environment
+and genetic or epigenetic factors [2,9,11]. Gene regulation and genetic regulation of gene
+expression have been demonstrated to vary substantially between tissues or cell types, in
+response to environmental factors and infection, and during differentiation and development
+[12–14], and mapping these context-specific effects is critical to characterizing mechanisms
+of disease-associated loci. To date, the largest ASE studies were performed for bulk RNA-
+seq data [2,3]. Bulk data are comprised of a mixture of cell types and cannot reflect the
+variation of ASE across cell types or cell states except using more time-consuming in
+vitro or sorted cell samples limited to a few cell types. In recent years, the development
+and growth of single-cell RNA-seq (scRNA-seq) enabled the characterization of ASE at
+single-cell resolution (Figure 1) in diverse samples. As the earliest single-cell ASE studies,
+Deng et al [15] studied the dynamic and random monoallelic expression in mammalian
+cells; Borel et al [16] reported biased allelic expression in human primary fibroblast
+cells. Since then, single-cell ASE has been used to study transcriptional bursting [17,18],
+imprinting [8], dynamic regulatory effects [19], and cancer clonal evolution [20]. Most
+single-cell ASE studies were conducted using Smart-seq2 thanks to its full-length transcript
+coverage. Droplet-based technologies such as 10x Genomics Chromium have become more
+popular due to their ability to sequence many cells at an affordable cost. Although these
+technologies can capture some ASE signal [21–23,20], their 3’ or 5’ bias leads to low
+coverage for other parts of the gene. As a result, from these data, ASE measurements are
+concentrated at single-nucleotide variants (SNVs) located in 3’ or 5’ untranslated regions
+(UTRs) [23]. This led to slower growth of single-cell ASE than other types of single-cell
+genomic data. Recently, long-read sequencing has been gaining popularity [24,25]. This
+new technology provides full-length coverage and allows ASE quantification at the isoform
+level [26–28]. With the rapid expansion of the new technology, computational methods need
+to be developed to gain scientific insights from the rich data. In this review, we describe
+current methods for statistical analysis of single-cell ASE data and discuss future directions.
+The majority of methods aim to ASE data in general regardless of underlying biological
+mechanisms.
+Quantifying Allele-Specific Expression from scRNA-seq
+The bioinformatics pipeline for obtaining single-cell ASE counts varies from study to study,
+and a consensus has not yet emerged. Here we describe a general workflow and some of the
+existing tools that can be used at each stage (Figure 2). First, before obtaining ASE counts,
+exonic variants must be called. Some studies provided separate whole-genome sequencing
+(WGS) data on the same donors and hence had the list of exonic variants readily available.
+For other studies where genotyping or WGS were not conducted, variants must be called
+using scRNA-seq data [17,29]. The first step is to map the reads to the reference genome
+using aligners such as STAR [30] or Bowtie [31] (Figure 2a). Next, scRNA-seq reads across
+cells within each individual should be combined to form a pseudobulk BAM file, since
+germline variants are identical across all cells. Note that this step is not applicable to cancer
+Trends Genet . Author manuscript; available in PMC 2025 November 01.
+
+--- PAGE 3 ---
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+Qi and Battle Page 3
+tissues, where many somatic mutations cause genetic variation across cells within the same
+individual. SNVs can then be called using GATK Best Practices Workflow. The main tool in
+the workflow is HaplotypeCaller [32]. Another option is the recently developed Monopogen
+[33], an integrated software to call SNVs from scRNA-seq data. These software packages
+do not offer genotype imputation. For users who aims to use ASE for eQTL analysis,
+imputation needs to be performed with other tools, such as Beagle [34] or the Michigan
+Imputation Server [35].
+Next, ASE counts can be generated from the scRNA-seq fastq files and the genotype VCF
+(Figure 2b). During read alignment, an important artifact to be addressed is mapping bias,
+i.e., reads with the reference allele is preferentially aligned than those with the alternative
+allele. This artifact can lead to spurious allelic imbalance in the final ASE counts (Figure
+2c). WASP [36] is a software that eliminates mapping bias by filtering out the reads
+whose mapping is affected by the allele of the SNV. WASP was initially implemented as a
+standalone pipeline.
+Recently, it has been re-implemented and incorporated into the STAR aligner [37], which is
+substantially faster than the original software. Accompanied by WASP, the standard STAR
+can be used for plate-based technologies (e.g., Smart-seq2), and STARsolo [38] can be
+used for droplet-based technologies (e.g., 10x Genomics Chromium) [23]. After alignment,
+ASEReadCounter from GATK can be used to count allele-specific reads or UMIs [19].
+SCReadCounts [22] is an alternative to GATK ASEReadCounter, but accounts for somatic
+mutations. A subsequent extension, SCExecute [39], can be used for custom cell barcode-
+stratified analyses. A more recent software, SALSA [40], can be used to quantify both
+single-cell ASE and chromatin accessibility. In addition, a custom read counter is available
+for the HLA region, named scHLAcount [41]. scHLAcount uses personalized reference
+genome to achieve better accuracy, but has not been scaled up to the entire genome.
+A remaining issue is how to deal with multiple variants within a gene. Biologically
+speaking, ASE occurs in the cell at the transcript level, ASE across all the variants along the
+same transcript should reflect the same underlying allelic imbalance. A simple approach to
+quantifying ASE of a gene is to use the variant with the highest read depth and ignore other
+variants [2,42]. However, this approach discards useful reads from already sparse data, and
+leads to reduced power. If genotype data are available, haplotype phasing can be conducted,
+followed by summing the reads corresponding to the variant alleles on the same haplotype
+(Figure 2b). If genotype or WGS data are not available, phasing could be performed on the
+variants called from scRNA-seq. Although some studies have attempted this analysis [43],
+its reliability has not been comprehensively benchmarked. An alternative approach is pseudo
+phasing, which were used in bulk ASE studies [44]. The idea is to identify the allele of
+each variant with higher expression (major allele), and a assume all major alleles are on
+the same haplotype. The counts of all major alleles can be summed to compute the count
+of a “major haplotype”. This approach can be adapted to single-cell ASE by aggregating
+cells into pseudobulk samples. However, this approach makes strong assumption about the
+consistent of allelic proportions across variants and tend to cause false positives when the
+allelic proportions is close to 0.5.
+Trends Genet . Author manuscript; available in PMC 2025 November 01.
+
+--- PAGE 4 ---
+Qi and Battle Page 4
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+Statistical Models for Detecting Allelic Imbalance
+Beta-binomial models are commonly used to analyze ASE in both bulk and single-cell
+RNA-seq, accounting for overdispersion observed in ASE data [6,1,11,45]. In single-cell
+settings, data structure such as cell type heterogeneity, continuous cell states, and similarity
+of cells from the same individual also need to be accounted for. We first describe the general
+model and then the components specific to single-cell analyses (Table 1). For a heterozygous
+exonic SNP of a gene, denote by yij the alternative allele read count, and nij total read count
+for individual i and cell j. The simplest model is the binomial distribution:
+yij|nij ∼ binomial nij, pij , j = 1, …, Ji, i = 1, …, I
+(1)
+where pij is the average allelic ratio of the alternative allele; Ji is the total number
+of cells in individual i. The binomial model was used by airpart [42] for partitioning
+groups of cells based on allelic imbalance. However, in many cases the variance of allelic
+expression exceeds what is expected from the binomial model [42,46], a phenomenon called
+overdispersion. Therefore, beta-binomial models are more commonly used to model ASE
+data:
+yij|nij ∼ betabinom nij, aij, bij
+(2)
+This model is equivalent to imposing a prior distribution on the binomial parameter
+pij beta aij, bij which allows extra variability of pij. The prior distribution can be
+reparametrized into the average allelic proportion μij =
+aij
+aij + bij
+and the dispersion parameter
+ϕ=
+1
+aij + bij
+. The average allelic proportion can be linked to independent variables such as
+cell types, experimental conditions, and disease status by [11,42,45]
+log μij
+1 − μij
+= α + xij
+T β + ηij.
+(3)
+Here, xij
+T β is the fixed effect, and α is intercept shared across all cells and individuals.
+Different methods specify ηij in different ways, such as random effects, fixed effects, and
+smooth splines. Below we introduce several methods that fall under this framework, and
+each have distinct elements designed for different scenarios.
+scDALI [45] adopts the beta-binomial model described above to detect (differential) allelic
+imbalance. The intercept α reflects homogeneous allelic imbalance across cells and the
+fixed effect is used to control for pre-specified covariates xij. The special features of
+scDALI are random effects that capture heterogeneous allelic imbalance across cells:
+T
+η= η11, …, η1J1, …, ηI1, …, ηIJI
+∼ N 0, σ2EET . The cell state matrix E is highly adaptable
+Trends Genet . Author manuscript; available in PMC 2025 November 01.
+
+--- PAGE 5 ---
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+Qi and Battle Page 5
+to the scenario of interest. To learn the heterogeneity across discrete cell types, E can
+be specified as one-hot encoding of cell type labels. For continuous cell states, E can be
+specified as low-dimensional embeddings such as top principal components or latent space
+learned by a variational autoencoder (VAE) [47]. To learn dynamic allelic effects, E can be
+specified as a function of developmental or observed time. scDALI provides the following
+statistical tests:
+• Homogeneous allelic imbalance: H0 : α = 0 vs H1 : α ≠ 0.
+• Heterogeneous allelic imbalance: H0 : σ2 = 0 vs H1 : σ2 > 0.
+• General allelic imbalance: H0 : α = 0, σ2 = 0 vs H1 : α ≠ 0 or σ2 > 0
+The ability to reflect continuous cell states without defining discrete cell types is a unique
+advantage of the method.
+Airpart [42] is an integrated pipeline for statistical analysis of single-cell ASE. It is
+comprised of three main steps:
+1. Cluster genes with similar allelic imbalance across cells in order to allow
+combining information across genes.
+2. Within each gene cluster, partition cells into groups with similar allelic
+imbalance
+3. Estimate per-gene allelic ratio and credible intervals.
+Step 1 is achieved using the Gaussian mixture model or hierarchical clustering. Step 2
+is primarily conducted using binomial generalized fused lasso (GFL). This model is an
+extension of the binomial model (Equation 1) with the average allelic fraction parametrized
+as log pij
+= xij
+T β + cij
+T
+γ, where xij
+T is one-hot encoding representing discrete cell types. GFL
+1 − pij
+adds a penalty term to the objective function that encourages similar β across cell types.
+Airpart also provides a partitioning method based on Mann–Whitney–Wilcoxon test for
+datasets that show significant overdispersion beyond binomial. Step 3 is achieved using a
+fixed-effects beta-binomial model (Equation (2) and (3) without ηij). An empirical Bayes
+estimator is used for the overdispersion parameter ϕ and the cell type effects β.
+DAESC [11] is a method for single-cell differential ASE analysis applicable across multiple
+individuals. The baseline model, DAESC-BB, is also a beta-binomial regression model
+(Equation 2 and 3). The distinction from scDALI is that DAESC-BB uses individual-specific
+random effects to reflect the sample repeat structure of multiple cells per individual:
+ηij = ai ∼ N 0, σ2 . The full model, DAESC-Mix, is specifically applicable to ASE driven by
+heterozygous genetic variation, which may be upstream of the exonic SNVs where ASE is
+measured. DAESC-Mix specifically further incorporates a binary latent variable to conduct
+implicit haplotype phasing between the causal variant (unmeasured) and the exonic variant
+where ASE is measured:
+log μj
+1 − μj
+= zi α + xij
+T β + ai
+Trends Genet . Author manuscript; available in PMC 2025 November 01.
+
+--- PAGE 6 ---
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+Qi and Battle Page 6
+Here the binary variable zi can take values 1 or −1. DAESC-Mix can be used when there are
+a reasonably large number of individuals (e.g., >20). Information on cell types, continuous
+cell states, and covariates need to be encoded in the fixed effects xij
+T β.
+BSCET [48] identifies cell type-specific allelic imbalance. Instead of using single-cell ASE
+data, it uses bulk ASE data and single-cell expression reference. BSCET is comprised of
+two steps: (1) estimate cell type proportions of the bulk data using cell type deconvolution;
+(2) detect cell type specific allelic imbalance by modeling the allelic imbalance observed
+in bulk RNA-seq as a combination of cell type-specific allelic imbalance weighted by cell
+type proportions. This method uses normal distribution to model allele-specific counts to be
+consistent with the assumptions of the MuSiC model for cell type deconvolution.
+spASE [49] is a method for identifying spatial patterns of ASE using spatial transcriptomics
+data. It also used the beta-binomial model described in (2) and (3). In contrast to the
+single-cell settings, index j represents the pixel with spatial coordinates d1ij, d2ij . The custom
+component is a function of spatial coordinates that models effects varying smoothly across
+spatial locations:
+ηij = f d1ij, d2ij = ∑
+K
+k
+θkBk d1ij, d2ij
+Here Bk d1, d2 are spline basis functions. The fixed effects xij
+T β are used to adjust for cell
+types. The spatial effect f d1ij, d2ij can reveal spatial effects that are distinct from cell types,
+such as interaction between cells and microenvironments [50].
+Comparison of Methods for Detecting Allelic Imbalance
+Each of these methods is applicable to different scenarios (Table 1). scDALI is particularly
+suitable for detecting ASE variation across continuous cell states, which is commonly
+observed in cell differentiation [19,51] and immune response [52–54]. This approach avoids
+loss of information from assigning cells to discrete clusters. However, scDALI results
+are only meaningful if cell states learned from the data capture biological contexts. It is
+possible, however, that output of PCA or variational autoencoder partially captures technical
+confounders. To avoid this issue, potential technical confounders must be thoroughly
+included as covariates. Airpart is suitable for analyzing multiple discrete cell types. Instead
+of pairwise comparison, airpart groups cell types using GFL and reduces multiple testing
+burden. Cell types with similar allelic imbalance will have the same regression coefficient,
+and different coefficients indicate differential ASE. Mu et al [42] conducted a simulation
+study to compare the performance of scDALI and airpart in discrete cell types. The results
+showed that airpart had higher accuracy for estimating allelic ratio than scDALI, but similar
+rate for detecting differential ASE [42]. DAESC accounts for the statistical structure in the
+data that arise specifically when analyzing multiple individuals. Therefore, DAESC allows
+any comparison such as case-control, cell types, and cell states. In contrast, scDALI or
+airpart cannot be used for case-control comparisons since individual IDs (collinear with
+case-control status) need to be adjusted for as fixed-effects covariates to avoid type I error
+Trends Genet . Author manuscript; available in PMC 2025 November 01.
+
+--- PAGE 7 ---
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+Qi and Battle Page 7
+inflation. In the common situation where ASE is driven by an unknown eQTL variant, they
+also do not account for the unknown phase between the causal variant and the exonic variant
+where ASE is measured. This can lead to cancellation of signals in joint analysis across
+individuals. However, DAESC does not have advanced methods to combine information
+across cell states of cell types. A future direction is to combine the strengths of scDALI,
+airpart and DAESC and develop an integrated method that can be applied to different
+scenarios.
+BSCET and spASE are more distinct from the three methods discussed above. BSCET
+can be applied to the vast resources of bulk ASE data, which is more widely available
+than single-cell ASE. It only needs a single-cell dataset (no need to be allele-specific) as
+reference to perform cell type deconvolution. However, it may be sensitive to the uncertainty
+of cell type deconvolution can only be used to study previously defined cell types. It
+also assumes that ASE counts are normally distributed in order to be consistent with
+deconvolution methods (e.g., MuSiC [55]), which can be unrealistic especially for lowly
+expressed genes. spASE was developed for spatial transcriptomics instead of single-cell,
+though the two types of data are closely related. Another future direction is to combine some
+of the advantages of scDALI, DAESC, or airpart into the spatial model of spASE.
+Other Methods for Single-Cell ASE Analysis
+In addition to the methods for detecting general allelic imbalance, several other methods
+have been developed to address specific questions (Table 2). One of the early methods,
+SCALE [17], uses single-cell ASE data to estimate transcriptional bursting kinetics.
+Previous studies found that most genes are transcribed in bursts with timescales ranging
+from minutes to hours across species [56]. A gene can switch between ON and OFF status
+depending on whether its promotor is activated. SCALE models allelic gene expression
+using a Poisson-beta model:
+ygij ∼ Poisson ϕijsg
+A
+Apgij
+, ngij− ygij ∼ Poisson ϕijsg
+B
+Bpgij
+A
+pgij
+A ∼ beta kon, g
+A
+, koff, g
+B
+, pgij
+B ∼ beta kon, g
+B
+, koff, g
+Here we extended the notations to include gene index g. The key parameters are kon, g
+B
+A and kon, g
+,
+the burst frequencies for parental alleles A and B, and sg
+A /koff, g
+A and sg
+B/koff, g
+B are the average
+amount of mRNA generated per burst episode. After fitting the model, hypothesis testing
+can be conducted to determine whether two alleles share the same bursting parameters.
+SCALE uses the Poisson model to estimate bursting parameters for each allele, instead of a
+beta-binomial which models the contrast between two alleles.
+Single-cell ASE data can also be used to study genomic imprinting. Santoni et al [8]
+identified imprinted genes defined as those with approximately monoallelic expression
+(allelic proportion >0.9 and significantly different from 0.5). This method also adopts the
+Trends Genet . Author manuscript; available in PMC 2025 November 01.
+
+--- PAGE 8 ---
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+Qi and Battle Page 8
+beta-binomial model (Equation 2 and 3). The statistical test is equivalent to testing the null
+hypothesis of α = 0 in a model with only the intercept (Equation 3 without xij
+T β + ηij).
+scBASE [57] is a method to classify allelic expression states and estimate allelic
+proportions. It assumes three possible states for each gene in each cell: maternal
+monoallelic, bi-allelic, and paternal monoallelic. scBASE consists of three steps: (1) read
+counting, (2) classification, (3) partial pooling. The read counting step aims to resolve the
+reads that are cross-mappable to multiple genes. scBASE estimates read count as weighted
+sum of all reads with weights proportional to the probability of read alignment. The
+classification step uses a beta-binomial mixture model to assign cell-gene pairs to one of
+three states. The partial pooling step combines cells with similar allelic expression states to
+yield a more accurate estimation of allelic proportion. The estimated allelic proportions can
+be used for downstream analysis such as transcriptional bursting. scBASE does not conduct
+statistical tests for allelic imbalance or differential analysis.
+PhylEx [20] is a method for constructing cancer clonal trees combining bulk DNA-seq and
+single-cell RNA-seq data. It models single-cell ASE counts using a beta-binomial mixture
+model based on whether the cell harbors mutation at the locus, and whether the locus is
+biallelically expressed. The method simultaneously infers clonal tree structure and assign
+single cells and genotypes to clones.
+Concluding Remarks
+Single-cell ASE data have been used to study biological questions such as transcriptional
+bursting, cis-regulatory effects, imprinting, and cancer evolution. Recent development of
+technologies has brought unprecedented opportunities to study ASE in single cells, as well
+as the need for computational methods to analyze such data. We review existing methods
+for computational analysis of single-cell ASE data. This paper serves as a resource for
+researchers who are interested in analyzing data or developing methods.
+First, we describe a bioinformatics pipeline to obtain ASE counts from raw reads based
+on the preprocessing conducted in previous studies. While it is a working pipeline, users
+should consider the options for their particular application and dataset. Comprehensive
+benchmarking is needed for each step of the workflow, including variant calling, read
+filtering and alignment, ASE read counting, and combining multiple variants across a gene.
+The optimal workflow may also be technology specific. For example, standard STAR [30]
+can be used for alignment of Smart-seq2 reads but STARsolo [38] should be used for 10x
+Genomic Chromium due to multiplexing. Separate tools may be needed for long-read data
+as well. In addition, current pipelines use multiple software packages developed by different
+groups, making it less convenient for researchers. An integrated, optimized software package
+would greatly enhance analysis and discovery.
+We also describe and compare a series of statistical methods for single-cell ASE analysis.
+Most of the methods are for detecting general allelic imbalance and differential allelic
+imbalance, others are for specific tasks. Most of the applications were conducted on
+Smart-seq2 data [11,17,42,45], though a limited number of methods have been applied to
+Trends Genet . Author manuscript; available in PMC 2025 November 01.
+
+--- PAGE 9 ---
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+Qi and Battle Page 9
+ASE data obtained from 10x [20,23]. The sparsity of 10x data leads to zero inflation and
+allele dropout, which can pose a problem for existing methods. Similarly, ASE data from
+long-read sequencing [26–28] can also have its technology-specific properties. A direction
+for future research is to benchmark existing methods on 10x and long-read data, and develop
+methods for these technologies if existing methods show suboptimal performance.
+Another direction is to develop methods for cancer data considering copy number variations
+(CNVs) and somatic mutations [58,59]. CNV leads to increased or decreased dosage of one
+of the parental copies of a gene and hence causes allelic imbalance of gene expression.
+Although software has been developed to infer CNVs from scRNA-seq data [60,61], they
+have yet to be incorporated into ASE analysis. In addition, somatic mutations [62] pose
+challenges for haplotype phasing among the variants. For example, implicit phasing in
+DAESC assumes that genotypes are the identical across all cells from an individual. This
+assumption is violated in the presence of somatic mutations. Incorporating CNVs and
+somatic mutations into the models could distinguish ASE caused by difference mechanisms
+and improve performance on cancer data. In addition, ASE analysis could be affected by
+transcription infidelity and RNA editing [63,64]. These factors also deserve attention in
+future methods development. Although they are not unique to single-cell data, the resolution
+of scRNA-seq could reveal cellular variability in these biologically important processes. On
+the other hand, methods for detecting expression of RNA alleles in scRNA-seq not reflected
+in DNA from normal tissue will face even greater challenges due to technical errors and
+sparse data.
+In summary, single-cell ASE is a powerful type of data to reveal multiple biological
+mechanisms. Existing methods provide a solid framework, but further development and
+application of novel computational methods (see Outstanding Questions) will generate new
+insights from this growing data source.
+Acknowledgements
+We thank Dr. Wei Sun for helpful comments on this paper. AB is supported by NIH grants R35GM139580 and
+U01HG012069.
+Glossary
+Allele-specific expression (ASE):
+the expression of two alleles of a gene in a diploid individual.
+Allelic proportion:
+(at a heterozygous exonic variant) the proportion of reads with alternative allele among all
+allele-specific reads.
+Clonal tree:
+a tree describing cancer evolution from normal cells to clones with unique mutations. Each
+clonal harbors the same set of mutations and different clones harbor different mutations.
+Genomic imprinting:
+one parental copy of a gene is silenced.
+Trends Genet . Author manuscript; available in PMC 2025 November 01.
+
+--- PAGE 10 ---
+Qi and Battle Page 10
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+Mapping bias:
+reads with the reference allele are preferentially aligned to the reference genome compared
+to those with the alternative allele.
+Nonsense-mediated decay:
+a mRNA quality control pathway that degrades mRNAs with premature termination codons.
+Overdispersion:
+by the model.
+a phenomenon in statistics that the variance of the response is larger than what is assumed
+Transcriptional bursting:
+a phenomenon that gene transcription happens in bursts rather than continuously over time.
+References
+1. Kumasaka N et al. (2016) Fine-mapping cellular QTLs with RASQUAL and ATAC-seq. Nat Genet
+48, 206–213 [PubMed: 26656845]
+2. Knowles DA et al. (2017) Allele-specific expression reveals interactions between genetic variation
+and environment. Nat Methods 14, 699–702 [PubMed: 28530654]
+3. Castel SE et al. (2020) A vast resource of allelic expression data spanning human tissues. Genome
+Biology 21, 234 [PubMed: 32912332]
+4. Liang Y et al. (2021) A scalable unified framework of total and allele-specific counts for cis-QTL,
+fine-mapping, and prediction. Nat Commun 12, 1424 [PubMed: 33658504]
+5. Zhabotynsky V et al. (2022) eQTL mapping using allele-specific count data is computationally
+feasible, powerful, and provides individual-specific estimates of genetic effects. PLOS Genetics 18,
+e1010076 [PubMed: 35286297]
+6. Sun W (2012) A Statistical Framework for eQTL Mapping Using RNA-seq Data. Biometrics 68,
+1–11 [PubMed: 21838806]
+7. Zou J et al. (2019) Leveraging allelic imbalance to refine fine-mapping for eQTL studies. PLOS
+Genetics 15, e1008481 [PubMed: 31834882]
+8. Santoni FA et al. (2017) Detection of Imprinted Genes by Single-Cell Allele-Specific Gene
+Expression. The American Journal of Human Genetics 100, 444–453 [PubMed: 28190458]
+9. Pierre CL St. et al. (2022) Genetic, epigenetic, and environmental mechanisms govern allele-specific
+gene expression. Genome Res 32, 1042–1057 [PubMed: 35501130]
+10. Teran NA et al. (2021) Nonsense-mediated decay is highly stable across individuals and tissues.
+Am J Hum Genet 108, 1401–1408 [PubMed: 34216550]
+11. Qi G et al. (2023) Single-cell allele-specific expression analysis reveals dynamic and cell-type-
+specific regulatory effects. Nat Commun 14, 6317 [PubMed: 37813843]
+12. Consortium, T.Gte. (2020) The GTEx Consortium atlas of genetic regulatory effects across human
+tissues. Science 369, 1318–1330 [PubMed: 32913098]
+13. Strober BJ et al. (2019) Dynamic genetic regulation of gene expression during cellular
+differentiation. Science 364, 1287–1290 [PubMed: 31249060]
+14. Elorbany R et al. (2022) Single-cell sequencing reveals lineage-specific dynamic genetic regulation
+of gene expression during human cardiomyocyte differentiation. PLOS Genetics 18, e1009666
+[PubMed: 35061661]
+15. Deng Q et al. (2014) Single-cell RNA-seq reveals dynamic, random monoallelic gene expression in
+mammalian cells. Science 343, 193–196 [PubMed: 24408435]
+16. Borel C et al. (2015) Biased Allelic Expression in Human Primary Fibroblast Single Cells. The
+American Journal of Human Genetics 96, 70–80 [PubMed: 25557783]
+17. Jiang Y et al. (2017) SCALE: modeling allele-specific gene expression by single-cell RNA
+sequencing. Genome Biol 18, 74 [PubMed: 28446220]
+Trends Genet . Author manuscript; available in PMC 2025 November 01.
+
+--- PAGE 11 ---
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+Qi and Battle Page 11
+18. Larsson AJM et al. (2019) Genomic encoding of transcriptional burst kinetics. Nature 565, 251–
+254 [PubMed: 30602787]
+19. Cuomo, A.S.E. et al. (2020) Single-cell RNA-sequencing of differentiating iPS cells reveals
+dynamic genetic effects on gene expression. Nat Commun 11, 810 [PubMed: 32041960]
+20. Jun S-H et al. (2023) Reconstructing clonal tree for phylo-phenotypic characterization of cancer
+using single-cell transcriptomics. Nat Commun 14, 982 [PubMed: 36813776]
+21. M, P.N. et al. (2020) Estimating the Allele-Specific Expression of SNVs From 10× Genomics
+Single-Cell RNA-Sequencing Data. Genes (Basel) 11, 240 [PubMed: 32106453]
+22. Prashant NM et al. (2021) SCReadCounts: estimation of cell-level SNVs expression from scRNA-
+seq data. BMC Genomics 22, 689 [PubMed: 34551708]
+23. He L et al. (2022) Allele-specific analysis reveals exon- and cell-type-specific regulatory effects of
+Alzheimer’s disease-associated genetic variants. Transl Psychiatry 12, 163 [PubMed: 35436980]
+24. Logsdon GA et al. (2020) Long-read human genome sequencing and its applications. Nat Rev
+Genet 21, 597–614 [PubMed: 32504078]
+25. Marx V (2023) Method of the year: long-read sequencing. Nat Methods 20, 6–11 [PubMed:
+36635542]
+26. Shi Z-X et al. (2023) High-throughput and high-accuracy single-cell RNA isoform analysis using
+PacBio circular consensus sequencing. Nat Commun 14, 2631 [PubMed: 37149708]
+27. Shiau C-K et al. (2023) High throughput single cell long-read sequencing analyses of same-cell
+genotypes and phenotypes in human tumors. Nat Commun 14, 4124 [PubMed: 37433798]
+28. Yang Y et al. (2023) Single-cell long-read sequencing in human cerebral organoids uncovers
+cell-type-specific and autism-associated exons. Cell Rep 42, 113335 [PubMed: 37889749]
+29. Schnepp PM et al. (2019) SNV identification from single-cell RNA sequencing data. Hum Mol
+Genet 28, 3569–3583 [PubMed: 31504520]
+30. Dobin A et al. (2013) STAR: ultrafast universal RNA-seq aligner. Bioinformatics 29, 15–21
+[PubMed: 23104886]
+31. Langmead B and Salzberg SL (2012) Fast gapped-read alignment with Bowtie 2. Nat Methods 9,
+357–359 [PubMed: 22388286]
+32. (2023) RNAseq short variant discovery (SNPs + Indels). GATK. [Online].
+Available: https://gatk.broadinstitute.org/hc/en-us/articles/360035531192-RNAseq-short-variant-
+discovery-SNPs-Indels. [Accessed: 03-Mar-2024]
+33. Dou J et al. (2023) Single-nucleotide variant calling in single-cell sequencing data with
+Monopogen. Nat Biotechnol DOI: 10.1038/s41587-023-01873-x
+34. Browning BL and Browning SR (2009) A Unified Approach to Genotype Imputation and
+Haplotype-Phase Inference for Large Data Sets of Trios and Unrelated Individuals. The American
+Journal of Human Genetics 84, 210–223 [PubMed: 19200528]
+35. Das S et al. (2016) Next-generation genotype imputation service and methods. Nat Genet 48,
+1284–1287 [PubMed: 27571263]
+36. van de Geijn B et al. (2015) WASP: allele-specific software for robust molecular quantitative trait
+locus discovery. Nat Methods 12, 1061–1063 [PubMed: 26366987]
+37. Asiimwe R and Alexander D (2024) STAR+WASP reduces reference bias in the allele-specific
+mapping of RNA-seq readsbioRxiv, 2024.01.21.576391
+38. Kaminow B et al. (2021) STARsolo: accurate, fast and versatile mapping/quantification of single-
+cell and single-nucleus RNA-seq databioRxiv, 2021.05.05.442755
+39. Edwards N et al. (2023) SCExecute: custom cell barcode-stratified analyses of scRNA-seq data.
+Bioinformatics 39, btac768 [PubMed: 36448703]
+40. Wilson PC et al. (2022) Multimodal single cell sequencing implicates chromatin accessibility
+and genetic background in diabetic kidney disease progression. Nat Commun 13, 5253 [PubMed:
+36068241]
+41. Darby CA et al. (2020) scHLAcount: allele-specific HLA expression from single-cell gene
+expression data. Bioinformatics 36, 3905–3906 [PubMed: 32330223]
+42. Mu W et al. (2022) Airpart: Interpretable statistical models for analyzing allelic imbalance in
+single-cell datasets. Bioinformatics DOI: 10.1093/bioinformatics/btac212
+Trends Genet . Author manuscript; available in PMC 2025 November 01.
+
+--- PAGE 12 ---
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+Qi and Battle Page 12
+43. Edsgärd D et al. (2016) scphaser: haplotype inference using single-cell RNA-seq data.
+Bioinformatics 32, 3038–3040 [PubMed: 27497440]
+44. Fan J et al. (2020) ASEP: Gene-based detection of allele-specific expression across individuals in a
+population by RNA sequencing. PLoS Genet 16, e1008786 [PubMed: 32392242]
+45. Heinen T et al. (2022) scDALI: modeling allelic heterogeneity in single cells reveals context-
+specific genetic regulation. Genome Biol 23, 8 [PubMed: 34991671]
+46. Skelly DA et al. (2011) A powerful and flexible statistical framework for testing hypotheses
+of allele-specific gene expression from RNA-seq data. Genome Res 21, 1728–1737 [PubMed:
+21873452]
+47. Doersch C (2021) Tutorial on Variational AutoencodersarXiv
+48. Fan J et al. (2021) Detecting cell-type-specific allelic expression imbalance by integrative analysis
+of bulk and single-cell RNA sequencing data. PLOS Genetics 17, e1009080 [PubMed: 33661921]
+49. Zou LS et al. (2021) Detection of allele-specific expression in spatial transcriptomics with
+spASEbioRxiv, 2021.12.01.470861
+50. Hunter MV et al. (2021) Spatially resolved transcriptomics reveals the architecture of the tumor-
+microenvironment interface. Nat Commun 12, 6278 [PubMed: 34725363]
+51. Jerber J et al. (2021) Population-scale single-cell RNA-seq profiling across dopaminergic neuron
+differentiation. Nat Genet 53, 304–312 [PubMed: 33664506]
+52. Soskic B et al. (2019) Chromatin activity at GWAS loci identifies T cell states driving complex
+immune diseases. Nat Genet 51, 1486–1493 [PubMed: 31548716]
+53. Cano-Gamez E et al. (2020) Single-cell transcriptomics identifies an effectorness gradient shaping
+the response of CD4+ T cells to cytokines. Nat Commun 11, 1801 [PubMed: 32286271]
+54. Soskic B et al. (2022) Immune disease risk variants regulate gene expression dynamics during
+CD4+ T cell activation. Nat Genet 54, 817–826 [PubMed: 35618845]
+55. Wang X et al. (2019) Bulk tissue cell type deconvolution with multi-subject single-cell expression
+reference. Nat Commun 10, 380 [PubMed: 30670690]
+56. Meeussen JVW and Lenstra TL (2024) Time will tell: comparing timescales to gain insight into
+transcriptional bursting. Trends Genet 40, 160–174 [PubMed: 38216391]
+57. Choi K et al. (2019) A Bayesian mixture model for the analysis of allelic expression in single cells.
+Nat Commun 10, 5188 [PubMed: 31729374]
+58. Robles-Espinoza CD et al. (2021) Allele-specific expression: applications in cancer and technical
+considerations. Curr Opin Genet Dev 66, 10–19 [PubMed: 33383480]
+59. Martínez-Ruiz C et al. (2023) Genomic–transcriptomic evolution in lung cancer and metastasis.
+Nature 616, 543–552 [PubMed: 37046093]
+60. Gao R et al. (2021) Delineating copy number and clonal substructure in human tumors from
+single-cell transcriptomes. Nat Biotechnol 39, 599–608 [PubMed: 33462507]
+61. Yu Z et al. (2021) Single-Cell RNA-seq Identification of the Cellular Molecular Characteristics of
+Sporadic Bilateral Clear Cell Renal Cell Carcinoma. Front Oncol 11, 659251 [PubMed: 34168986]
+62. Mayba O et al. (2014) MBASED: allele-specific expression detection in cancer tissues and cell
+lines. Genome Biol 15, 405 [PubMed: 25315065]
+63. Park E et al. (2017) Population and allelic variation of A-to-I RNA editing in human
+transcriptomes. Genome Biol 18, 143 [PubMed: 28754146]
+64. Park E et al. (2021) Genetic variation and microRNA targeting of A-to-I RNA editing fine tune
+human tissue transcriptomes. Genome Biol 22, 77 [PubMed: 33685485]
+Trends Genet . Author manuscript; available in PMC 2025 November 01.
+
+--- PAGE 13 ---
+Qi and Battle Page 13
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+Outstanding Questions
+• What is an ideal bioinformatics pipeline for single-cell ASE preprocessing?
+• When phasing from genotype data is not available, what is the best strategy
+to combine information across multiple variants within a gene? Can we obtain
+accurate haplotypes if we phase the genotypes called from scRNA-seq data?
+• How can we combine information across genes with similar patterns of allelic
+imbalance in beta-binomial modeling?
+• Do we need to adapt statistical methods to single-cell ASE data from different
+technologies?
+• How can we adapt the model for cancer data considering copy number
+variation and somatic mutation?
+Trends Genet . Author manuscript; available in PMC 2025 November 01.
+
+--- PAGE 14 ---
+Qi and Battle Page 14
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+Highlights
+• Single-cell allele-specific expression (ASE) is an effective and robust
+measurement to study regulatory effects. Deriving biological insights from
+single-cell ASE data requires an optimized bioinformatics pipeline and
+advanced statistical methods.
+• Bioinformatics processing typically includes variant calling, mapping bias
+correction, allele-specific read counting, and count aggregation.
+• Multiple methods are available to detect allelic imbalance and differential
+allelic imbalance. Most of those methods are based on beta-binomial
+regression in order to account for overdispersion and to model multiple
+influences on ASE.
+• Specialized methods are available to address particular biological questions,
+including transcriptional bursting, genomic imprinting, cell classification, and
+construction of cancer clonal trees.
+Trends Genet . Author manuscript; available in PMC 2025 November 01.
+
+--- PAGE 15 ---
+Qi and Battle Page 15
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+Figure 1. Allele-specific expression (ASE) in single cells.
+(a) Biological causes of ASE: cis-regulatory variant, epigenetic modification, and nonsense-
+mediated decay. (b) Single-cell ASE can reveal heterogeneous allelic proportions across cell
+types.
+Trends Genet . Author manuscript; available in PMC 2025 November 01.
+
+--- PAGE 16 ---
+Qi and Battle Page 16
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+Figure 2. Bioinformatics pipeline for obtaining ASE counts.
+(a) Variant calling using single-cell RNA-seq data. This step is required if genotype data are
+not provided. (b) Generating ASE counts: read alignment, read counting, combining variants
+to form gene-level counts. (c) Reads with reference allele are preferentially aligned to the
+reference genome over reads with alternative allele.
+Trends Genet . Author manuscript; available in PMC 2025 November 01.
+
+--- PAGE 17 ---
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+Table 1.
+Summary of statistical methods for detecting allelic imbalance using scRNA-seq
+Method Statistical Model Description Strengths Limitations
+scDALI Beta-binomial airpart Binomial, beta-
+binomial, Wilcoxon
+Mixed-effects model with random effects defined by a cell state
+Exploits continuous cell states Trends Genet . Author manuscript; available in PMC 2025 November 01.
+DAESC Beta-binomial BSCET Normal kernel
+Gene clustering (gaussian mixture model), cell grouping
+(generalized fused lasso), estimation of allelic proportions (beta-
+binomial)
+Beta-binomial model with random-effects to account for sample
+repeat structure, and latent variables for implicit haplotype
+phasing
+Detecting cell type-specific allelic imbalance using bulk ASE and
+cell type deconvolution
+Combines information across genes
+and cell types, reduces multiple
+testing burden
+Particularly suitable for analyzing
+data across multiple individuals
+Assumes cell states learned from data reflect biology
+instead of technical artifacts
+Involves multiple statistical models, requires more
+statistical expertise
+Does not include advanced methods to combine
+information across cell types and cell states
+Can be used on the widely available
+bulk ASE data
+Sensitive to uncertainty of cell type deconvolution, can
+only be used for known cell types, assumes normal
+distribution for read counts
+spASE Beta-binomial Detecting spatial patterns of allelic imbalance using spatial
+transcriptomics
+NA* NA*
+*
+spASE is for spatial transcriptomics, hence its strengths and limitations cannot be compared to other methods in this table.
+Qi and Battle Page 17
+
+--- PAGE 18 ---
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+Table 2.
+Summary of statistical methods that use single-cell ASE for specific biological questions
+Method Purpose Statistical Model Description
+Santoni et al Detect imprinted genes Beta-binomial Trends Genet . Author manuscript; available in PMC 2025 November 01.
+SCALE Estimate transcriptional bursting
+kinetics
+scBASE PhylEx Cell classification, estimation of allelic
+ratio
+Cancer clonal trees Poisson-beta Genes with allelic proportion >0.9 and significantly different from 0.5 based on beta-binomial likelihood ratio test are
+selected as imprinted genes
+Estimate bursting frequencies and average amount of mRNA transcribed each burst episode
+Beta-binomial Beta-binomial Use beta-binomial mixture model for cell classification (maternal monoallelic, biallelic, paternal monoallelic), use partial
+pooling across cells to obtain more precise estimate of allelic proportion
+Infers clonal tree structure and assigns single cells and genotypes to clones
+Qi and Battle Page 18

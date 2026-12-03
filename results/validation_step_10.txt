@@ -1,0 +1,1 @@
+Verified 57 curves; 9600 positives and 32000 negatives per curve; 96 source files.

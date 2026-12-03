@@ -1,0 +1,13 @@
+{
+  "record": 3625024,
+  "retrieved_utc": "2026-10-29T23:41:20.563258+00:00",
+  "files": [
+    {
+      "file": "data/raw/zenodo_3625024/raw_counts.csv.zip",
+      "bytes": 2543502178,
+      "sha256": "f85c2e6b768e3096bd3a9150545ce92e9acf5050e2a8df9f3df52cea18e7f90b",
+      "source_checksum": "md5:86044a350cc08ec7c0ad4068206bda0e",
+      "url": "https://zenodo.org/api/records/3625024/files/raw_counts.csv.zip/content"
+    }
+  ]
+}

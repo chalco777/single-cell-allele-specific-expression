@@ -1,0 +1,10 @@
+{
+  "benchmarks/results/cuomo_null_audit_20261105/null_macro_shared.csv": "de8a2f9c56ad9a66915e69e6b1c4f54378b195738f4b0570f464fd5029007b3b",
+  "benchmarks/results/cuomo_null_audit_20261105/null_mechanisms_shared.csv": "e6c7f9b61f11fb93fe9ee341dcd7576864fc55d1c69f3270b10c99d2cca7b04c",
+  "benchmarks/results/cuomo_null_audit_20261105/fdr_by_full_scenario.csv": "c97af6dd8f808b9af64b39d4d0d4349b3554fec8e9bd4797af60a12891f0f160",
+  "benchmarks/results/cuomo_null_audit_20261105/null_recipe_map.csv": "03921b4b04f9114d02c4e4a0a26294a7ab60f83c24046c2cae98a0215e5ae3c8",
+  "python": "3.12.14 | packaged by conda-forge | (main, Aug 21 2026, 22:39:36) [Clang 19.1.7 ]",
+  "seaborn": "0.13.2",
+  "source_script_sha256": "02b2285b1d632ba03d545b8a701c9516cc0ce020c07c30c102ab5aaae6c39041",
+  "notes": "All 19 methods incl. H (H_score_v1, H-dynamic-dispersion-cluster-score-v1) on identical shared seed-20261102 counts (paired); 200 family blocks; no new fits or simulations; figures carry no captions."
+}

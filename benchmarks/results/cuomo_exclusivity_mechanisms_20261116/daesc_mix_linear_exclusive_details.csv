@@ -1,0 +1,19 @@
+gene_id,pvalue,q_bh,status,warnings,source_path
+ENSG00000002016,0.0059833415341607,0.04365742731259572,Update rejected Update rejected,NaNs produced,benchmarks/results/cuomo_pseudotime/baselines/daesc_mix_linear/chunk_0086.json
+ENSG00000005801,0.0064138844859752,0.0458110430172424,Converged Converged,NaNs produced,benchmarks/results/cuomo_pseudotime/baselines/daesc_mix_linear/chunk_0046.json
+ENSG00000107614,0.005122449434576,0.03961848748399208,Converged Converged,NaNs produced,benchmarks/results/cuomo_pseudotime/baselines/daesc_mix_linear/chunk_0081.json
+ENSG00000117122,0.0062490497194305,0.04510980690799564,Converged Converged,NaNs produced,benchmarks/results/cuomo_pseudotime/baselines/daesc_mix_linear/chunk_0002.json
+ENSG00000124155,0.0065661267067263,0.046775013145021305,Converged Converged,NaNs produced,benchmarks/results/cuomo_pseudotime/baselines/daesc_mix_linear/chunk_0012.json
+ENSG00000133193,0.0019529241125172,0.018680443719378305,Did not converge Converged,NaNs produced,benchmarks/results/cuomo_pseudotime/baselines/daesc_mix_linear/chunk_0047.json
+ENSG00000134057,0.0056090283613227,0.0420599439725777,Converged Converged,NaNs produced,benchmarks/results/cuomo_pseudotime/baselines/daesc_mix_linear/chunk_0013.json
+ENSG00000136108,0.0061750800085506,0.04478584774438824,Update rejected Update rejected,NaNs produced,benchmarks/results/cuomo_pseudotime/baselines/daesc_mix_linear/chunk_0086.json
+ENSG00000138835,0.0020020412454341,0.018949390389475906,Converged Converged,NaNs produced,benchmarks/results/cuomo_pseudotime/baselines/daesc_mix_linear/chunk_0062.json
+ENSG00000152348,0.0042276857180065,0.0341016204275333,Converged Converged,NaNs produced,benchmarks/results/cuomo_pseudotime/baselines/daesc_mix_linear/chunk_0046.json
+ENSG00000163681,0.0070671641420232,0.04969042424014754,Converged Converged,NaNs produced,benchmarks/results/cuomo_pseudotime/baselines/daesc_mix_linear/chunk_0076.json
+ENSG00000164051,0.0035150575876356,0.02955049965754525,Converged Converged,NaNs produced,benchmarks/results/cuomo_pseudotime/baselines/daesc_mix_linear/chunk_0042.json
+ENSG00000166685,0.0028343086394019,0.025155650776593257,Converged Converged,NaNs produced,benchmarks/results/cuomo_pseudotime/baselines/daesc_mix_linear/chunk_0085.json
+ENSG00000196141,0.0019970423233363,0.018949390389475906,Converged Converged,NaNs produced,benchmarks/results/cuomo_pseudotime/baselines/daesc_mix_linear/chunk_0032.json
+ENSG00000196839,0.0011952015949668,0.012647179216712575,Converged Update rejected,NaNs produced,benchmarks/results/cuomo_pseudotime/baselines/daesc_mix_linear/chunk_0043.json
+ENSG00000197989,0.0058453589441885,0.04323329689048708,Converged Converged,NaNs produced,benchmarks/results/cuomo_pseudotime/baselines/daesc_mix_linear/chunk_0051.json
+ENSG00000223745,0.0061876272834877,0.04478584774438824,Converged Converged,NaNs produced,benchmarks/results/cuomo_pseudotime/baselines/daesc_mix_linear/chunk_0073.json
+ENSG00000223797,0.0029933927041195,0.02605502909984401,Update rejected Update rejected,NaNs produced,benchmarks/results/cuomo_pseudotime/baselines/daesc_mix_linear/chunk_0103.json

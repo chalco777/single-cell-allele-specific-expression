@@ -1,0 +1,40 @@
+{
+  "completed_utc": "2026-11-05T21:34:44.240791+00:00",
+  "slurm_job": "1537121",
+  "source_sha256": {
+    "benchmarks/results/v3_publication/metadata/methods.csv": "ad9f267f987c81a03fca454fb4cddc542c06239fa33662e1ba452e6754edfef9",
+    "benchmarks/results/v3_publication/real/rows/pseudotime_full.parquet": "ea178747102b21df8e1f4ad74aa23470c50d7371fa035c2281d18dde8c49845b",
+    "literature/source/cuomo_reference_20261105/supplementary_data_8.txt": "bbddcc4ad7e7dcdec4eea9e027cfb98b386bb7c190ba2d9cbc9629047f268800",
+    "literature/source/cuomo_reference_20261105/supplementary_data_3.txt": "56f87a34fda31f9d77860816cf0980821466f98696ffb6db36eb7b9f63c31c23",
+    "benchmarks/results/v3_publication/power/family_power.parquet": "b76d88b888a008f90a24a4b403bfb74e39c8496469063463e989dd5710be63a0",
+    "benchmarks/results/v3_publication/calibration/scenario_metrics.parquet": "a73864c8cc2fa468d2ccc5edbcc5b019440e990f0657cc42423a3c26634433e1",
+    "simulations/results/v3_calibration/confirmation/gate.json": "57e223383cd8124f97972d307d23550e284b202d48972a20cbd0400ced784336",
+    "simulations/results/v3_H_score/confirmation/gate.json": "16fadeea88bfa08e035d94d9b4c7241045dede2042ecaf388b3fbd75be4a9a01",
+    "cluster/cuomo_compare_saved.py": "ae85128a88a9e6a8aaece8706c4e37ef00c8a02075e576ea3e30e07c33a2fc7e",
+    "benchmarks/CUOMO_COMPARISON_20261105.md": "ad1dc12e53bad7c8236ae311958c6d0fe3aa8ef4e3fe2b0f281f1b8961020b71"
+  },
+  "bootstrap_draws": 5000,
+  "seed": 20261105,
+  "model_fits": 0,
+  "new_simulations": 0,
+  "reference_urls": {
+    "supplementary_data_3.txt": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-020-14457-z/MediaObjects/41467_2020_14457_MOESM5_ESM.txt",
+    "supplementary_data_8.txt": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-020-14457-z/MediaObjects/41467_2020_14457_MOESM10_ESM.txt"
+  },
+  "versions": {
+    "python": "3.12.16 (main, Oct 26 2026, 11:37:43) [GCC 15.3.0]",
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "matplotlib": "3.11.1"
+  },
+  "decision": {
+    "validated_winner": null,
+    "descriptive_simulation_power_leader": "O",
+    "calibration_eligible_methods": [],
+    "leader_min_gain_over_existing": 0.011701388888895381,
+    "all_competitors_simultaneously_beaten": true,
+    "conclusion": "No validated winner; separate reference agreement, calibration and descriptive power.",
+    "reference_is_independent": false,
+    "posthoc": true
+  }
+}

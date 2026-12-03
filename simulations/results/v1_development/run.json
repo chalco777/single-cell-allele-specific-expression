@@ -1,0 +1,21 @@
+{
+  "kind": "exploratory development, no baselines or real data",
+  "args": {
+    "replicates": 8,
+    "draws": 39,
+    "workers": 10,
+    "out": "simulations/results/v1_development"
+  },
+  "tasks": 64,
+  "seed_base": 20261029,
+  "protocol_sha256": "9039a781b85fca2447dd1e7767a3dc8456c7813adaa1e1d6a260b26c36550678",
+  "model_sha256": "4163a535f616ba8effed5d7ba6433e1885f6df7bbcf2b1d361b5c568c0d7802d",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "python": "3.12.14",
+  "numpy": "2.5.2",
+  "torch": "2.10.0",
+  "cpu_count": 10,
+  "wall_seconds": 236.85728075000225,
+  "completed": 64,
+  "valid_pvalues": 63
+}

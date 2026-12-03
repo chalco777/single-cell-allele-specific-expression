@@ -1,0 +1,6 @@
+method,candidates,exclusive,median_q,strong_q_le_01,other_method_q_le_10,reference_tested,reference_positive,reference_unknown,native_warning,native_both_converged
+E,447,61,0.02727836701732236,19,26,24,8,37,0,0
+airpart_day,169,91,0.0008562971533011609,60,13,31,6,60,17,0
+O,402,5,0.03711081901649073,0,2,3,2,2,0,0
+daesc_mix_linear,387,18,0.04083921572828489,0,15,6,3,12,18,13
+daesc_mix_spline,445,70,0.028375004995753683,12,34,25,5,45,69,42

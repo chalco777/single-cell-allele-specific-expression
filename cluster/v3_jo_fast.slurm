@@ -1,0 +1,13 @@
+#!/bin/bash
+#SBATCH --job-name=v3-jo-fast
+#SBATCH --output=logs/v3/%x-%A_%a.txt
+#SBATCH --partition=defq610
+#SBATCH --qos=liuzlab_qos
+#SBATCH --time=6-23:00:00
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=16G
+set -euo pipefail
+source cluster/env.sh
+conda activate "$PWD/.envs/cluster-main"
+python -B cluster/v3_jo_runner.py "${1:?stage}"

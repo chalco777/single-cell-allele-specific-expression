@@ -1,0 +1,121 @@
+namespace,method,coverage,null_mechanism,metric,estimate,ci_low,ci_high,mc_se,independent_blocks,attempted_nulls,valid_nulls,recorded_rejections,missing_nulls,invalid_policy
+shared,H_score_v1,3,basic_BB,type_i_recorded,0.043307692307692304,0.04115384615384616,0.04561538461538461,0.0011711878114356287,200,26000,26000,1126,0,reported separately; no all-scenarios gate
+shared,H_score_v1,3,basic_BB,invalid_fraction,0.0,0.0,0.0,0.0,200,26000,26000,1126,0,reported separately; no all-scenarios gate
+shared,H_score_v1,3,basic_BB,type_i_pessimistic,0.043307692307692304,0.04115384615384616,0.04561538461538461,0.0011711878114356287,200,26000,26000,1126,0,reported separately; no all-scenarios gate
+shared,H_score_v1,3,basic_BB,type_i_valid_only,0.04330769230769231,0.04115384615384615,0.04561538461538461,0.0011494289377764514,200,26000,26000,1126,0,
+shared,H_score_v1,3,capture_endpoints,type_i_recorded,0.040999999999999995,0.0325,0.05000000000000001,0.0044377322290426015,200,2000,2000,82,0,reported separately; no all-scenarios gate
+shared,H_score_v1,3,capture_endpoints,invalid_fraction,0.0,0.0,0.0,0.0,200,2000,2000,82,0,reported separately; no all-scenarios gate
+shared,H_score_v1,3,capture_endpoints,type_i_pessimistic,0.040999999999999995,0.0325,0.05000000000000001,0.0044377322290426015,200,2000,2000,82,0,reported separately; no all-scenarios gate
+shared,H_score_v1,3,capture_endpoints,type_i_valid_only,0.041,0.0325,0.05,0.004491770942650598,200,2000,2000,82,0,
+shared,H_score_v1,3,dynamic_precision,type_i_recorded,0.04891304347826086,0.04260869565217391,0.055434782608695644,0.0032020772366156505,200,4600,4600,225,0,reported separately; no all-scenarios gate
+shared,H_score_v1,3,dynamic_precision,invalid_fraction,0.0,0.0,0.0,0.0,200,4600,4600,225,0,reported separately; no all-scenarios gate
+shared,H_score_v1,3,dynamic_precision,type_i_pessimistic,0.04891304347826086,0.04260869565217391,0.055434782608695644,0.0032020772366156505,200,4600,4600,225,0,reported separately; no all-scenarios gate
+shared,H_score_v1,3,dynamic_precision,type_i_valid_only,0.04891304347826087,0.042608695652173914,0.05543478260869565,0.003222238674401997,200,4600,4600,225,0,
+shared,H_score_v1,3,state_capture_endpoints,type_i_recorded,0.03884615384615385,0.03192307692307692,0.04615384615384615,0.0035756229166909754,200,2600,2600,101,0,reported separately; no all-scenarios gate
+shared,H_score_v1,3,state_capture_endpoints,invalid_fraction,0.0,0.0,0.0,0.0,200,2600,2600,101,0,reported separately; no all-scenarios gate
+shared,H_score_v1,3,state_capture_endpoints,type_i_pessimistic,0.03884615384615385,0.03192307692307692,0.04615384615384615,0.0035756229166909754,200,2600,2600,101,0,reported separately; no all-scenarios gate
+shared,H_score_v1,3,state_capture_endpoints,type_i_valid_only,0.03884615384615384,0.03192307692307692,0.046153846153846156,0.0035924176137800664,200,2600,2600,101,0,
+shared,H_score_v1,3,static_donor_abnormality,type_i_recorded,0.0425,0.034487500000000004,0.05100000000000002,0.004394920549130078,200,2000,2000,85,0,reported separately; no all-scenarios gate
+shared,H_score_v1,3,static_donor_abnormality,invalid_fraction,0.0,0.0,0.0,0.0,200,2000,2000,85,0,reported separately; no all-scenarios gate
+shared,H_score_v1,3,static_donor_abnormality,type_i_pessimistic,0.0425,0.034487500000000004,0.05100000000000002,0.004394920549130078,200,2000,2000,85,0,reported separately; no all-scenarios gate
+shared,H_score_v1,3,static_donor_abnormality,type_i_valid_only,0.0425,0.034487500000000004,0.051,0.004340088044365756,200,2000,2000,85,0,
+shared,H_score_v1,10,basic_BB,type_i_recorded,0.04703846153846154,0.04442307692307693,0.04976923076923077,0.0013753690971626022,200,26000,26000,1223,0,reported separately; no all-scenarios gate
+shared,H_score_v1,10,basic_BB,invalid_fraction,0.0,0.0,0.0,0.0,200,26000,26000,1223,0,reported separately; no all-scenarios gate
+shared,H_score_v1,10,basic_BB,type_i_pessimistic,0.04703846153846154,0.04442307692307693,0.04976923076923077,0.0013753690971626022,200,26000,26000,1223,0,reported separately; no all-scenarios gate
+shared,H_score_v1,10,basic_BB,type_i_valid_only,0.047038461538461536,0.044423076923076926,0.04976923076923077,0.0013574046526865272,200,26000,26000,1223,0,
+shared,H_score_v1,10,capture_endpoints,type_i_recorded,0.049499999999999995,0.04050000000000001,0.059000000000000004,0.004755187593063615,200,2000,2000,99,0,reported separately; no all-scenarios gate
+shared,H_score_v1,10,capture_endpoints,invalid_fraction,0.0,0.0,0.0,0.0,200,2000,2000,99,0,reported separately; no all-scenarios gate
+shared,H_score_v1,10,capture_endpoints,type_i_pessimistic,0.049499999999999995,0.04050000000000001,0.059000000000000004,0.004755187593063615,200,2000,2000,99,0,reported separately; no all-scenarios gate
+shared,H_score_v1,10,capture_endpoints,type_i_valid_only,0.0495,0.0405,0.059,0.004753391903358841,200,2000,2000,99,0,
+shared,H_score_v1,10,dynamic_precision,type_i_recorded,0.045652173913043465,0.039999999999999994,0.051521739130434785,0.0029035533262998735,200,4600,4600,210,0,reported separately; no all-scenarios gate
+shared,H_score_v1,10,dynamic_precision,invalid_fraction,0.0,0.0,0.0,0.0,200,4600,4600,210,0,reported separately; no all-scenarios gate
+shared,H_score_v1,10,dynamic_precision,type_i_pessimistic,0.045652173913043465,0.039999999999999994,0.051521739130434785,0.0029035533262998735,200,4600,4600,210,0,reported separately; no all-scenarios gate
+shared,H_score_v1,10,dynamic_precision,type_i_valid_only,0.04565217391304348,0.04,0.051521739130434785,0.002907870929571442,200,4600,4600,210,0,
+shared,H_score_v1,10,state_capture_endpoints,type_i_recorded,0.045384615384615384,0.03769230769230769,0.053076923076923084,0.003976903973773521,200,2600,2600,118,0,reported separately; no all-scenarios gate
+shared,H_score_v1,10,state_capture_endpoints,invalid_fraction,0.0,0.0,0.0,0.0,200,2600,2600,118,0,reported separately; no all-scenarios gate
+shared,H_score_v1,10,state_capture_endpoints,type_i_pessimistic,0.045384615384615384,0.03769230769230769,0.053076923076923084,0.003976903973773521,200,2600,2600,118,0,reported separately; no all-scenarios gate
+shared,H_score_v1,10,state_capture_endpoints,type_i_valid_only,0.045384615384615384,0.03769230769230769,0.05307692307692308,0.0039543278640704815,200,2600,2600,118,0,
+shared,H_score_v1,10,static_donor_abnormality,type_i_recorded,0.0375,0.03,0.046000000000000006,0.0041599611034130535,200,2000,2000,75,0,reported separately; no all-scenarios gate
+shared,H_score_v1,10,static_donor_abnormality,invalid_fraction,0.0,0.0,0.0,0.0,200,2000,2000,75,0,reported separately; no all-scenarios gate
+shared,H_score_v1,10,static_donor_abnormality,type_i_pessimistic,0.0375,0.03,0.046000000000000006,0.0041599611034130535,200,2000,2000,75,0,reported separately; no all-scenarios gate
+shared,H_score_v1,10,static_donor_abnormality,type_i_valid_only,0.0375,0.03,0.046,0.004100441770656292,200,2000,2000,75,0,
+shared,H_score_v1,30,basic_BB,type_i_recorded,0.045346153846153855,0.04296153846153846,0.047846153846153844,0.0012331315510278242,200,26000,26000,1179,0,reported separately; no all-scenarios gate
+shared,H_score_v1,30,basic_BB,invalid_fraction,0.0,0.0,0.0,0.0,200,26000,26000,1179,0,reported separately; no all-scenarios gate
+shared,H_score_v1,30,basic_BB,type_i_pessimistic,0.045346153846153855,0.04296153846153846,0.047846153846153844,0.0012331315510278242,200,26000,26000,1179,0,reported separately; no all-scenarios gate
+shared,H_score_v1,30,basic_BB,type_i_valid_only,0.04534615384615385,0.04296153846153846,0.047846153846153844,0.0012299620785441072,200,26000,26000,1179,0,
+shared,H_score_v1,30,capture_endpoints,type_i_recorded,0.061,0.05050000000000001,0.07200000000000001,0.005388896084081147,200,2000,2000,122,0,reported separately; no all-scenarios gate
+shared,H_score_v1,30,capture_endpoints,invalid_fraction,0.0,0.0,0.0,0.0,200,2000,2000,122,0,reported separately; no all-scenarios gate
+shared,H_score_v1,30,capture_endpoints,type_i_pessimistic,0.061,0.05050000000000001,0.07200000000000001,0.005388896084081147,200,2000,2000,122,0,reported separately; no all-scenarios gate
+shared,H_score_v1,30,capture_endpoints,type_i_valid_only,0.061,0.0505,0.072,0.005438998777490239,200,2000,2000,122,0,
+shared,H_score_v1,30,dynamic_precision,type_i_recorded,0.04260869565217391,0.036521739130434785,0.04891304347826086,0.0030660234282821656,200,4600,4600,196,0,reported separately; no all-scenarios gate
+shared,H_score_v1,30,dynamic_precision,invalid_fraction,0.0,0.0,0.0,0.0,200,4600,4600,196,0,reported separately; no all-scenarios gate
+shared,H_score_v1,30,dynamic_precision,type_i_pessimistic,0.04260869565217391,0.036521739130434785,0.04891304347826086,0.0030660234282821656,200,4600,4600,196,0,reported separately; no all-scenarios gate
+shared,H_score_v1,30,dynamic_precision,type_i_valid_only,0.042608695652173914,0.036521739130434785,0.04891304347826087,0.003083794451097954,200,4600,4600,196,0,
+shared,H_score_v1,30,state_capture_endpoints,type_i_recorded,0.05692307692307692,0.04884615384615385,0.06500000000000002,0.004267246201708574,200,2600,2600,148,0,reported separately; no all-scenarios gate
+shared,H_score_v1,30,state_capture_endpoints,invalid_fraction,0.0,0.0,0.0,0.0,200,2600,2600,148,0,reported separately; no all-scenarios gate
+shared,H_score_v1,30,state_capture_endpoints,type_i_pessimistic,0.05692307692307692,0.04884615384615385,0.06500000000000002,0.004267246201708574,200,2600,2600,148,0,reported separately; no all-scenarios gate
+shared,H_score_v1,30,state_capture_endpoints,type_i_valid_only,0.05692307692307692,0.048846153846153845,0.065,0.0042507576778151425,200,2600,2600,148,0,
+shared,H_score_v1,30,static_donor_abnormality,type_i_recorded,0.04100000000000001,0.032,0.05050000000000001,0.004765348120921266,200,2000,2000,82,0,reported separately; no all-scenarios gate
+shared,H_score_v1,30,static_donor_abnormality,invalid_fraction,0.0,0.0,0.0,0.0,200,2000,2000,82,0,reported separately; no all-scenarios gate
+shared,H_score_v1,30,static_donor_abnormality,type_i_pessimistic,0.04100000000000001,0.032,0.05050000000000001,0.004765348120921266,200,2000,2000,82,0,reported separately; no all-scenarios gate
+shared,H_score_v1,30,static_donor_abnormality,type_i_valid_only,0.041,0.032,0.0505,0.004731637678333349,200,2000,2000,82,0,
+H_fresh,H_score_v1,3,basic_BB,type_i_recorded,0.04792307692307692,0.045306730769230766,0.05053846153846154,0.0013398133299645826,200,26000,26000,1246,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,3,basic_BB,invalid_fraction,0.0,0.0,0.0,0.0,200,26000,26000,1246,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,3,basic_BB,type_i_pessimistic,0.04792307692307692,0.045306730769230766,0.05053846153846154,0.0013398133299645826,200,26000,26000,1246,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,3,basic_BB,type_i_valid_only,0.04792307692307692,0.045306730769230766,0.05053846153846154,0.001337990122781802,200,26000,26000,1246,0,
+H_fresh,H_score_v1,3,capture_endpoints,type_i_recorded,0.033,0.025500000000000002,0.04100000000000001,0.0040789938654984354,200,2000,2000,66,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,3,capture_endpoints,invalid_fraction,0.0,0.0,0.0,0.0,200,2000,2000,66,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,3,capture_endpoints,type_i_pessimistic,0.033,0.025500000000000002,0.04100000000000001,0.0040789938654984354,200,2000,2000,66,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,3,capture_endpoints,type_i_valid_only,0.033,0.0255,0.041,0.00399840848514541,200,2000,2000,66,0,
+H_fresh,H_score_v1,3,dynamic_precision,type_i_recorded,0.04695652173913043,0.039999999999999994,0.05413043478260869,0.0035990602917975252,200,4600,4600,216,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,3,dynamic_precision,invalid_fraction,0.0,0.0,0.0,0.0,200,4600,4600,216,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,3,dynamic_precision,type_i_pessimistic,0.04695652173913043,0.039999999999999994,0.05413043478260869,0.0035990602917975252,200,4600,4600,216,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,3,dynamic_precision,type_i_valid_only,0.04695652173913043,0.04,0.0541304347826087,0.0035954383760471395,200,4600,4600,216,0,
+H_fresh,H_score_v1,3,state_capture_endpoints,type_i_recorded,0.03384615384615385,0.027307692307692307,0.04077884615384602,0.003560727244247197,200,2600,2600,88,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,3,state_capture_endpoints,invalid_fraction,0.0,0.0,0.0,0.0,200,2600,2600,88,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,3,state_capture_endpoints,type_i_pessimistic,0.03384615384615385,0.027307692307692307,0.04077884615384602,0.003560727244247197,200,2600,2600,88,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,3,state_capture_endpoints,type_i_valid_only,0.033846153846153845,0.027307692307692307,0.04077884615384601,0.003521722011360835,200,2600,2600,88,0,
+H_fresh,H_score_v1,3,static_donor_abnormality,type_i_recorded,0.049,0.03900000000000001,0.059000000000000004,0.005111323521428038,200,2000,2000,98,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,3,static_donor_abnormality,invalid_fraction,0.0,0.0,0.0,0.0,200,2000,2000,98,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,3,static_donor_abnormality,type_i_pessimistic,0.049,0.03900000000000001,0.059000000000000004,0.005111323521428038,200,2000,2000,98,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,3,static_donor_abnormality,type_i_valid_only,0.049,0.039,0.059,0.005108702582693153,200,2000,2000,98,0,
+H_fresh,H_score_v1,10,basic_BB,type_i_recorded,0.04546153846153847,0.04273076923076923,0.048307692307692315,0.0014552179570185718,200,26000,26000,1182,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,10,basic_BB,invalid_fraction,0.0,0.0,0.0,0.0,200,26000,26000,1182,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,10,basic_BB,type_i_pessimistic,0.04546153846153847,0.04273076923076923,0.048307692307692315,0.0014552179570185718,200,26000,26000,1182,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,10,basic_BB,type_i_valid_only,0.04546153846153846,0.04273076923076923,0.04830769230769231,0.0014413420303312,200,26000,26000,1182,0,
+H_fresh,H_score_v1,10,capture_endpoints,type_i_recorded,0.038000000000000006,0.030000000000000006,0.046000000000000006,0.004106619243129341,200,2000,2000,76,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,10,capture_endpoints,invalid_fraction,0.0,0.0,0.0,0.0,200,2000,2000,76,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,10,capture_endpoints,type_i_pessimistic,0.038000000000000006,0.030000000000000006,0.046000000000000006,0.004106619243129341,200,2000,2000,76,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,10,capture_endpoints,type_i_valid_only,0.038,0.03,0.046,0.004069908601087282,200,2000,2000,76,0,
+H_fresh,H_score_v1,10,dynamic_precision,type_i_recorded,0.04326086956521738,0.03782608695652173,0.04891304347826087,0.002882992071195383,200,4600,4600,199,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,10,dynamic_precision,invalid_fraction,0.0,0.0,0.0,0.0,200,4600,4600,199,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,10,dynamic_precision,type_i_pessimistic,0.04326086956521738,0.03782608695652173,0.04891304347826087,0.002882992071195383,200,4600,4600,199,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,10,dynamic_precision,type_i_valid_only,0.043260869565217394,0.03782608695652174,0.04891304347826087,0.0028227209316657596,200,4600,4600,199,0,
+H_fresh,H_score_v1,10,state_capture_endpoints,type_i_recorded,0.04192307692307693,0.03461538461538462,0.04923076923076923,0.003769924914191571,200,2600,2600,109,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,10,state_capture_endpoints,invalid_fraction,0.0,0.0,0.0,0.0,200,2600,2600,109,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,10,state_capture_endpoints,type_i_pessimistic,0.04192307692307693,0.03461538461538462,0.04923076923076923,0.003769924914191571,200,2600,2600,109,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,10,state_capture_endpoints,type_i_valid_only,0.041923076923076924,0.03461538461538462,0.04923076923076923,0.0037589603888790505,200,2600,2600,109,0,
+H_fresh,H_score_v1,10,static_donor_abnormality,type_i_recorded,0.051,0.0415,0.061000000000000006,0.004910761436829043,200,2000,2000,102,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,10,static_donor_abnormality,invalid_fraction,0.0,0.0,0.0,0.0,200,2000,2000,102,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,10,static_donor_abnormality,type_i_pessimistic,0.051,0.0415,0.061000000000000006,0.004910761436829043,200,2000,2000,102,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,10,static_donor_abnormality,type_i_valid_only,0.051,0.0415,0.061,0.00497625602082499,200,2000,2000,102,0,
+H_fresh,H_score_v1,30,basic_BB,type_i_recorded,0.04426923076923078,0.04176923076923076,0.046770192307692304,0.0012921234936004232,200,26000,26000,1151,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,30,basic_BB,invalid_fraction,0.0,0.0,0.0,0.0,200,26000,26000,1151,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,30,basic_BB,type_i_pessimistic,0.04426923076923078,0.04176923076923076,0.046770192307692304,0.0012921234936004232,200,26000,26000,1151,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,30,basic_BB,type_i_valid_only,0.04426923076923077,0.04176923076923077,0.0467701923076923,0.0012926732183994956,200,26000,26000,1151,0,
+H_fresh,H_score_v1,30,capture_endpoints,type_i_recorded,0.04699999999999999,0.038000000000000006,0.056000000000000015,0.004643577723087206,200,2000,2000,94,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,30,capture_endpoints,invalid_fraction,0.0,0.0,0.0,0.0,200,2000,2000,94,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,30,capture_endpoints,type_i_pessimistic,0.04699999999999999,0.038000000000000006,0.056000000000000015,0.004643577723087206,200,2000,2000,94,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,30,capture_endpoints,type_i_valid_only,0.047,0.038,0.056,0.004599896446602238,200,2000,2000,94,0,
+H_fresh,H_score_v1,30,dynamic_precision,type_i_recorded,0.0458695652173913,0.039565217391304336,0.052173913043478265,0.0031761629276825095,200,4600,4600,211,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,30,dynamic_precision,invalid_fraction,0.0,0.0,0.0,0.0,200,4600,4600,211,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,30,dynamic_precision,type_i_pessimistic,0.0458695652173913,0.039565217391304336,0.052173913043478265,0.0031761629276825095,200,4600,4600,211,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,30,dynamic_precision,type_i_valid_only,0.04586956521739131,0.03956521739130435,0.05217391304347826,0.0032064570406450063,200,4600,4600,211,0,
+H_fresh,H_score_v1,30,state_capture_endpoints,type_i_recorded,0.05576923076923077,0.046923076923076935,0.06461538461538462,0.004427885153131365,200,2600,2600,145,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,30,state_capture_endpoints,invalid_fraction,0.0,0.0,0.0,0.0,200,2600,2600,145,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,30,state_capture_endpoints,type_i_pessimistic,0.05576923076923077,0.046923076923076935,0.06461538461538462,0.004427885153131365,200,2600,2600,145,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,30,state_capture_endpoints,type_i_valid_only,0.05576923076923077,0.04692307692307692,0.06461538461538462,0.004440815493281854,200,2600,2600,145,0,
+H_fresh,H_score_v1,30,static_donor_abnormality,type_i_recorded,0.04449999999999999,0.036500000000000005,0.053000000000000005,0.004294293279908738,200,2000,2000,89,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,30,static_donor_abnormality,invalid_fraction,0.0,0.0,0.0,0.0,200,2000,2000,89,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,30,static_donor_abnormality,type_i_pessimistic,0.04449999999999999,0.036500000000000005,0.053000000000000005,0.004294293279908738,200,2000,2000,89,0,reported separately; no all-scenarios gate
+H_fresh,H_score_v1,30,static_donor_abnormality,type_i_valid_only,0.0445,0.0365,0.053,0.004256407042351805,200,2000,2000,89,0,

@@ -1,0 +1,12 @@
+{
+  "args": {
+    "families": 200,
+    "workers": 8,
+    "out": "simulations/results/v2_calibration_stable"
+  },
+  "seed": 20261030,
+  "model_sha256": "e5332ca6ce2b6292cd2586aee4108a1e971b3ef3e57605e47bb638f4e5e5b21a",
+  "likelihood_sha256": "ca0003ef1c5327654da1955fec252853b4a80d9779d7d0cb0664df6db25bc8e2",
+  "fast_implementation_sha256": "084b3f2fe91ee9ed76dfb4ff0b02260bb75281e53932927d136e62d6916c3db9",
+  "protocol_sha256": "c739a5775e1c1893face7ccb4080e397dd3b8d325190dfd202244eca30b156ac"
+}

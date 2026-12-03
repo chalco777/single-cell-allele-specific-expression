@@ -1,0 +1,16 @@
+{
+  "mode": "shared_counts_paired",
+  "source_sha256": {
+    "benchmarks/results/cuomo_null_audit_20261105/power_joint_blocks.csv": "a18ed80d395c3745808f226dfcc1929aec46dbe538a20b5f17815b26fccd3674",
+    "benchmarks/results/v3_publication/power/family_power.parquet": "b76d88b888a008f90a24a4b403bfb74e39c8496469063463e989dd5710be63a0",
+    "benchmarks/results/cuomo_null_audit_20261105/fdr_by_full_scenario.csv": "c97af6dd8f808b9af64b39d4d0d4349b3554fec8e9bd4797af60a12891f0f160"
+  },
+  "python": "3.12.14 | packaged by conda-forge | (main, Aug 21 2026, 22:39:36) [Clang 19.1.7 ]",
+  "seaborn": "0.13.2",
+  "script_sha256": "3471f7aab5cc1b90b93d0465dc86d9f6d99eacb926136c432d670dc61ab743c0",
+  "new_fits": 0,
+  "new_simulations": 0,
+  "method_count": 19,
+  "effect_specific_available": true,
+  "simulation_namespace": "All 19 methods on identical simulated counts (seed 20261102); H = latest H_score_v1. Paired comparison."
+}

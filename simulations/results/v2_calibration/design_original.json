@@ -1,0 +1,10 @@
+{
+  "args": {
+    "families": 200,
+    "workers": 10,
+    "out": "simulations/results/v2_calibration"
+  },
+  "seed": 20261030,
+  "model_sha256": "e5332ca6ce2b6292cd2586aee4108a1e971b3ef3e57605e47bb638f4e5e5b21a",
+  "protocol_sha256": "06aa7b353d03c7e16222629d245aaf9746161813aa84472e852a5ab41226efb7"
+}

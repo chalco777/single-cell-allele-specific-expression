@@ -1,0 +1,25 @@
+{
+  "universe": 2707,
+  "methods": 19,
+  "common_valid_genes": 2634,
+  "BH_q": 0.05,
+  "BH_denominator": 2707,
+  "embedded_original_rows_checked": 51433,
+  "original_skyriver": {
+    "files_checked": 327,
+    "rows_checked": 8121,
+    "mismatches": []
+  },
+  "O_supported_by_existing_methods": 362,
+  "new_fits": 0,
+  "new_simulations": 0,
+  "input_sha256": {
+    "figures/cuomo_20261105/source_tables/pseudotime_full.parquet": "ea178747102b21df8e1f4ad74aa23470c50d7371fa035c2281d18dde8c49845b",
+    "benchmarks/results/cuomo_comparison_20261105/reference_labels_supp8.csv": "e2a504198f8749471435ac247f01dd5e6ab1375162ae0c2b0363dc7fedd5f285",
+    "figures/calibracion_20261108/05_power_error_plotted.csv": "ef9644eabca0626abe48590d5b2f28fdd7b8350039d1e645c636e4e4f69f4138",
+    "benchmarks/results/cuomo_null_audit_20261105/fdr_by_full_scenario.csv": "c97af6dd8f808b9af64b39d4d0d4349b3554fec8e9bd4797af60a12891f0f160",
+    "benchmarks/results/v3_publication/power/family_power.parquet": "b76d88b888a008f90a24a4b403bfb74e39c8496469063463e989dd5710be63a0"
+  },
+  "script_sha256": "0f9f02aa555216724372798df88211e2756f0af241d1fe7deeb82158268db409",
+  "interpretation": "Exclusivity and overlap are descriptive agreement, not real-data truth labels or real-data FDR."
+}

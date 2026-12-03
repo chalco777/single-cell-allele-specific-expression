@@ -1,0 +1,10 @@
+{
+  "validated_winner": null,
+  "descriptive_simulation_power_leader": "O",
+  "calibration_eligible_methods": [],
+  "leader_min_gain_over_existing": 0.011701388888895381,
+  "all_competitors_simultaneously_beaten": true,
+  "conclusion": "No validated winner; separate reference agreement, calibration and descriptive power.",
+  "reference_is_independent": false,
+  "posthoc": true
+}

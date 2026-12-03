@@ -1,0 +1,21 @@
+{
+  "registered_at": "2026-10-30T15:37:00.641453",
+  "reason": "User p-value/resource/reuse amendments before empirical test-model fitting; original registration.json retained",
+  "files": {
+    "methods/novel/v3/A/MODEL.md": "1d4662e82b84bd2d493f4355dc42aa6cb14b80fe2b17b66ba43ff035151f7e31",
+    "methods/novel/v3/B/MODEL.md": "11a8e8693ccf755990d7a1710ac34e5dfbde6a9a334b93216fe844e979c997a3",
+    "methods/novel/v3/C/MODEL.md": "b06e680136004e8f0c20b75b21f5aed026c79b8225ed852143257766bfad7064",
+    "methods/novel/v3/COMMON.md": "89dbba90fcd0e84818770042bb305cdd346f595bd03b7107f2a57a6db4ffeacd",
+    "methods/novel/v3/D/MODEL.md": "3121799519e8a68d68cbf14fea66f20eaacd668679e49487b2825415b2d0c310",
+    "methods/novel/v3/E/MODEL.md": "82ec32dbc7833237d4ba3607fcb4f12dbd311d1968c6122176617a8334218bc4",
+    "methods/novel/v3/F/MODEL.md": "3b22cc39adec769989ad5970779cb33a6c58b5a945859f171b89fe8615977dc0",
+    "methods/novel/v3/H/MODEL.md": "6b16ad51cd48566d093c10fe94596862ee2ea043eccaf836de88afef96a6b7c3",
+    "methods/novel/v3/I/MODEL.md": "043754e52679b6c38dc492105eb0bc3b3a3cfce0e5bc8bd32792b573da0791e6",
+    "methods/novel/v3/J/MODEL.md": "fc58a6ec69b8340baef97bd99cc8e9e8a0c30535dc628871c3e6997d64ac81b5",
+    "methods/novel/v3/M/MODEL.md": "9a8c2c141d4c309697b99c3610d14e5a890dcfcac2619f81c1f35ad88652d8d2",
+    "methods/novel/v3/N/MODEL.md": "bbb403ac67ffeae810b8f35e85a70c2dc8137d07d19afddd14550b3fb496deba",
+    "methods/novel/v3/O/MODEL.md": "4cdce801d93085ab49fef25c979631bc0ca8e7a88c75af9a3e67eeab02407c9b",
+    "methods/novel/v3/SPECIFICATIONS.md": "638974c44eedd28cc0860ea18b5fc6ce116e3b917a15a16ef6156e3906f4f235",
+    "benchmarks/PROTOCOL_v3.md": "065fc65d794e56e80d0c98bb372d64f28810fd7b3c2725c9c327f619f33bc12d"
+  }
+}

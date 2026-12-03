@@ -1,0 +1,213 @@
+[
+  {
+    "seed": 20291439,
+    "draw_index": 38,
+    "raw_statistic": 2.0025224478251857,
+    "null": {
+      "theta": [
+        0.5718299899878818,
+        9.2,
+        -0.7500876152966669,
+        -0.7509331379780597,
+        0.35229082092264075
+      ],
+      "beta": [
+        0.5718299899878818
+      ],
+      "concentration": 9897.129058743909,
+      "donor_sd": 0.4723251680183546,
+      "dropout_coef": [
+        -0.7509331379780597,
+        0.35229082092264075
+      ],
+      "loglik": -573.6790200724225,
+      "objective": 573.6790200724225,
+      "success": false,
+      "message": "ABNORMAL: ",
+      "gradient_max": 0.0001574936567479146,
+      "boundary_parameters": [
+        1
+      ],
+      "seconds": 0.4310765000009269,
+      "attempts": [
+        {
+          "success": true,
+          "objective": 573.6790200729047,
+          "iterations": 21,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "success": false,
+          "objective": 573.6790200724225,
+          "iterations": 23,
+          "message": "ABNORMAL: "
+        }
+      ]
+    },
+    "full": {
+      "theta": [
+        0.6801701096175318,
+        -0.21840116377497557,
+        9.2,
+        -0.740359714721016,
+        -0.7491044033971375,
+        0.36268796209785015
+      ],
+      "beta": [
+        0.6801701096175318,
+        -0.21840116377497557
+      ],
+      "concentration": 9897.129058743909,
+      "donor_sd": 0.4769423214863203,
+      "dropout_coef": [
+        -0.7491044033971375,
+        0.36268796209785015
+      ],
+      "loglik": -572.6777588485099,
+      "objective": 572.6777588485099,
+      "success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "gradient_max": 1.050894366549926e-05,
+      "boundary_parameters": [
+        2
+      ],
+      "seconds": 0.2165122079968569,
+      "attempts": [
+        {
+          "success": true,
+          "objective": 572.6777588486575,
+          "iterations": 8,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "success": true,
+          "objective": 572.6777588485099,
+          "iterations": 26,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        }
+      ]
+    },
+    "diagnostic_refit": {
+      "null": {
+        "theta": [
+          0.5718299899878818,
+          9.2,
+          -0.7500876152966669,
+          -0.7509331379780597,
+          0.35229082092264075
+        ],
+        "beta": [
+          0.5718299899878818
+        ],
+        "concentration": 9897.129058743909,
+        "donor_sd": 0.4723251680183546,
+        "dropout_coef": [
+          -0.7509331379780597,
+          0.35229082092264075
+        ],
+        "loglik": -573.6790200724225,
+        "objective": 573.6790200724225,
+        "success": false,
+        "message": "ABNORMAL: ",
+        "gradient_max": 0.0001574936567479146,
+        "boundary_parameters": [
+          1
+        ],
+        "seconds": 0.7495760419988073,
+        "attempts": [
+          {
+            "success": true,
+            "objective": 573.6790200729047,
+            "iterations": 21,
+            "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+          },
+          {
+            "success": false,
+            "objective": 573.6790200724225,
+            "iterations": 23,
+            "message": "ABNORMAL: "
+          },
+          {
+            "success": true,
+            "objective": 573.6790200726371,
+            "iterations": 18,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+          },
+          {
+            "success": true,
+            "objective": 573.6790200726363,
+            "iterations": 24,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+          },
+          {
+            "success": true,
+            "objective": 573.6790200731477,
+            "iterations": 21,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+          }
+        ]
+      },
+      "full": {
+        "theta": [
+          0.680170533397292,
+          -0.21840049424433228,
+          9.2,
+          -0.7403588483187801,
+          -0.7491045873331251,
+          0.36268839345071496
+        ],
+        "beta": [
+          0.680170533397292,
+          -0.21840049424433228
+        ],
+        "concentration": 9897.129058743909,
+        "donor_sd": 0.47694273471039306,
+        "dropout_coef": [
+          -0.7491045873331251,
+          0.36268839345071496
+        ],
+        "loglik": -572.6777588483419,
+        "objective": 572.6777588483419,
+        "success": true,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "gradient_max": 4.5087893748407826e-05,
+        "boundary_parameters": [
+          2
+        ],
+        "seconds": 0.5597000000016124,
+        "attempts": [
+          {
+            "success": true,
+            "objective": 572.6777588486575,
+            "iterations": 8,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+          },
+          {
+            "success": true,
+            "objective": 572.6777588485099,
+            "iterations": 26,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+          },
+          {
+            "success": true,
+            "objective": 572.6777588492814,
+            "iterations": 21,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+          },
+          {
+            "success": true,
+            "objective": 572.6777588483419,
+            "iterations": 26,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+          },
+          {
+            "success": true,
+            "objective": 572.6777588493327,
+            "iterations": 24,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+          }
+        ]
+      }
+    }
+  }
+]

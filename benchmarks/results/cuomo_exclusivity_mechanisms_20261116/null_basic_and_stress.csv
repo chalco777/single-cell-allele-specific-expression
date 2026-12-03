@@ -1,0 +1,11 @@
+namespace,subset,method,estimate,ci_low,ci_high,mc_se,independent_blocks,weighting
+shared,basic,E,0.0446923076923076,0.0433205128205128,0.0460384615384615,0.0007059646442856,200,equal null mechanisms and coverage; repetitions within same law pooled
+shared,basic,O,0.0502179487179487,0.0487692307692307,0.0516538461538461,0.0007488335291591,200,equal null mechanisms and coverage; repetitions within same law pooled
+shared,basic,airpart_day,0.0516282051282051,0.0501538461538461,0.0531282051282051,0.0007667954190436,200,equal null mechanisms and coverage; repetitions within same law pooled
+shared,basic,daesc_mix_linear,0.0711282051282051,0.0693073717948718,0.0728461538461538,0.0009072284041923,200,equal null mechanisms and coverage; repetitions within same law pooled
+shared,basic,daesc_mix_spline,0.0878717948717948,0.0861407051282051,0.0897051282051282,0.0009133024125772,200,equal null mechanisms and coverage; repetitions within same law pooled
+shared,stress,E,0.0696599777034559,0.0668117335562987,0.0724882246376811,0.0014394281323566,200,equal null mechanisms and coverage; repetitions within same law pooled
+shared,stress,O,0.0726935618729097,0.0699331068840579,0.0755620192307692,0.0014653810916087,200,equal null mechanisms and coverage; repetitions within same law pooled
+shared,stress,airpart_day,0.0673504738015607,0.0645019544314381,0.0702352285395763,0.0014602951064207,200,equal null mechanisms and coverage; repetitions within same law pooled
+shared,stress,daesc_mix_linear,0.0871668060200669,0.0840727424749163,0.0904968540969899,0.001670695726389,200,equal null mechanisms and coverage; repetitions within same law pooled
+shared,stress,daesc_mix_spline,0.1266446488294314,0.1226795673076923,0.1307297972408027,0.0020218466598899,200,equal null mechanisms and coverage; repetitions within same law pooled

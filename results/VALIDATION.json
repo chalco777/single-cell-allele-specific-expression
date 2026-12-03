@@ -1,0 +1,83 @@
+{
+  "environment": "Existing working local scientific and document environments; not a clean environment install.",
+  "steps": [
+    {
+      "step": 0,
+      "command": "python scripts/render_manuscript.py",
+      "exit_code": 0,
+      "seconds": 1.591
+    },
+    {
+      "step": 1,
+      "command": "python scripts/reproduce_saved_results.py",
+      "exit_code": 0,
+      "seconds": 6.549
+    },
+    {
+      "step": 2,
+      "command": "python scripts/restore_inputs.py",
+      "exit_code": 0,
+      "seconds": 0.579
+    },
+    {
+      "step": 3,
+      "command": "python -m unittest discover -s methods/novel/v3/tests -v",
+      "exit_code": 0,
+      "seconds": 6.549
+    },
+    {
+      "step": 4,
+      "command": "python scripts/run_gene.py --model A --index 0 --output results/smoke/fits",
+      "exit_code": 0,
+      "seconds": 88.699
+    },
+    {
+      "step": 5,
+      "command": "python scripts/run_gene.py --model O --index 0 --output results/smoke/fits",
+      "exit_code": 0,
+      "seconds": 75.503
+    },
+    {
+      "step": 6,
+      "command": "python scripts/run_gene.py --model I --index 0 --resamples 39 --development --output results/smoke/fits",
+      "exit_code": 0,
+      "seconds": 103.066
+    },
+    {
+      "step": 7,
+      "command": "python scripts/simulate_example.py --generator I --coverage 10 --effect 0.5 --output results/smoke/simulation",
+      "exit_code": 0,
+      "seconds": 1.729
+    },
+    {
+      "step": 8,
+      "command": "python cluster/plot_calibration_20261108.py",
+      "exit_code": 0,
+      "seconds": 19.122
+    },
+    {
+      "step": 9,
+      "command": "python cluster/plot_power_error_20261108.py --from-plotted",
+      "exit_code": 0,
+      "seconds": 14.632
+    },
+    {
+      "step": 10,
+      "command": "python cluster/plot_precision_recall_20261109.py --from-plotted",
+      "exit_code": 0,
+      "seconds": 2.908
+    },
+    {
+      "step": 11,
+      "command": "python figures/cuomo_20261105/make_figures.py",
+      "exit_code": 0,
+      "seconds": 7.46
+    },
+    {
+      "step": 12,
+      "command": "python figures/cuomo_20261105/make_exclusive_shared.py",
+      "exit_code": 0,
+      "seconds": 1.763
+    }
+  ]
+}
